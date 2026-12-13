@@ -1,0 +1,20 @@
+JUST ONE MORE BUILD  /  STUDIO REVISION 2
+
+Extract the ZIP first. Keep the folder together.
+
+CHARACTER CAMERA
+Start playing, then choose Studio > Character camera for close-ups and expressions.
+
+PLAY OFFLINE
+Open Voice-Edition.html in Chrome or Edge. See character/Dev-Study.jpg for the new character design. No API key required.
+
+MAKE VIDEOS
+Install Python 3.9 or newer if needed. Double-click Start-Director.cmd on Windows.
+Keep the console open. The local game opens at http://127.0.0.1:8765/
+Choose Director's Room, enter a fal key, then select Dev and Produce.
+Listen to the audition and recording before purchasing a video.
+Export game replaces Voice-Edition.html with your updated playable copy.
+
+This clean copy has no personal keys, generated videos or saved voice IDs.
+Keep your previous project folder if it contains recordings or films.
+See README.md for details.
