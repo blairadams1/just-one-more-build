@@ -10,7 +10,7 @@ js=(g/'game.js').read_text(encoding='utf8').replace('</script','<\\/script')
 s=s.replace('<script src="game.js"></script>','<script>window.roomPlate='+json.dumps(data(g/'lair.webp','image/webp'))+';window.embeddedVoices='+json.dumps(audio)+';'+js+'</script>')
 s=s.replace('</body>','<!--'+''.join(p.read_text(encoding='utf8').replace('--','—') for p in g.glob('*LICENSE.txt'))+'--></body>')
 s=s.replace('<link rel="stylesheet" href="director.css">','<style>'+(g/'director.css').read_text(encoding='utf8')+'</style>')
-for name in ['cast','reels','director']:
+for name in ['cast','reels','cutaways','director']:
  code=(g/(name+'.js')).read_text(encoding='utf8')
  if name=='reels':
   for movie in (g/'movies').glob('*.mp4'):

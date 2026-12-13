@@ -149,7 +149,9 @@ const THINK_LINES = ["One prompt. Then bed.", "Claude says twenty minutes. ChatG
 const THINK_IDX = new Map(THINK_LINES.map((t, i) => [t, i]));
 let thNow = null;
 window.addEventListener('directorOpen',()=>{thNow?.pause();voNow?.pause()});
-function playLine(key) {if(director.active)return;
+let cutMute=false;
+cutaways.on({muted:()=>muted,start:(id,m)=>{window.speechSynthesis?.cancel();thNow?.pause();voNow?.pause();if(m==='full'){cutMute=true;hideCap()}S.cuts=cutaways.seen;save()},end:()=>{cutMute=false;S.cuts=cutaways.seen;screenDirty=true;save()}});
+function playLine(key) {if(director.active||window.cutaways?.active)return;
   if (muted) return;
   if (voNow && !voNow.paused && !voNow.ended) return; // never talk over narration or Mom
   try { if (thNow) thNow.pause(); const a = voGet(key); a.currentTime = 0; thNow = a; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
@@ -196,7 +198,7 @@ function musStart() {
 function musLayer() { if (mode === 'finale') return 4; if (mode === 'end' || mode === 'intro') return 0; return curStage >= 3 ? 4 : curStage >= 2 ? 3 : curStage >= 1 ? 2 : S.apps >= 3 ? 1 : 0; }
 function musTick() {
   const a = AC; if (!a || !MUS.gain || a.state !== 'running') return;
-  const want = MUS.on && !muted ? (mode === 'end' ? .1 : .15) : 0; MUS.gain.gain.setTargetAtTime(want, a.currentTime, .6);
+  const want = MUS.on && !muted && !cutMute ? (mode === 'end' ? .1 : .15) * (cutaways.active ? .3 : 1) : 0; MUS.gain.gain.setTargetAtTime(want, a.currentTime, .6);
   const cut = mode === 'desk' && S.dop < 25 ? 380 + S.dop * 36 : mode === 'end' ? 2200 : 11000; MUS.filt.frequency.setTargetAtTime(cut, a.currentTime, .35);
   if (MUS.next < a.currentTime - .1) MUS.next = a.currentTime + .05;
   while (MUS.next < a.currentTime + .25) { musStep(MUS.step, MUS.next); MUS.next += SPB; MUS.step = (MUS.step + 1) % 64; }
@@ -689,6 +691,7 @@ function drawScreen(t) {
   g.fillStyle = '#1b1d3a'; g.fillRect(0, 0, w, 26); ['#ff5f57', '#febc2e', '#28c840'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(14 + i * 16, 13, 5, 0, 7); g.fill(); });
   g.fillStyle = '#b3acdc'; g.font = '13px ui-monospace, Menlo, monospace'; g.fillText(mode === 'sleep' ? 'ai-agent.log — running while you sleep' : 'main.js — just-one-more-build', 70, 18);
   if (lidShut || mode === 'end') { g.fillStyle = '#05050f'; g.fillRect(0, 0, w, h); scr.needsUpdate = true; return; }
+  const cv = window.cutaways?.screenVideo; if (cv) { const c = cutaways.clips[cutaways.active]; g.fillStyle = '#1b1d3a'; g.fillRect(64, 0, w - 64, 26); g.fillStyle = '#b3acdc'; g.font = '13px ui-monospace, Menlo, monospace'; g.fillText('video call — ' + c.who, 70, 18); g.drawImage(cv, 0, 26, w, h - 26); g.fillStyle = '#3ddc84'; g.beginPath(); g.arc(w - 16, 13, 5, 0, 7); g.fill(); scr.needsUpdate = true; return; }
   g.font = '15px ui-monospace, Menlo, monospace';
   const lines = codeLines.slice(-12); let y = 50;
   lines.forEach((l, i) => { g.fillStyle = '#4a4a78'; g.fillText(String(codeLines.length - lines.length + i + 1).padStart(3, ' '), 8, y); g.fillStyle = l.c; g.fillText(l.t, 46, y); y += 20; });
@@ -747,7 +750,7 @@ function pop(x, y, text, cls = '') { const fx = $('fx'); if (fx.children.length 
 const floaters = []; // {el, p}
 function floatBtn(p, text, cls, onClick, life) { const el = document.createElement('button'); el.className = 'idea ' + cls; el.textContent = text; el.onclick = e => { e.stopPropagation(); onClick(); rm(); }; $('fx').appendChild(el); const f = {el, p, until: performance.now() + life * 1000, rm: null}; const rm = () => { el.remove(); const i = floaters.indexOf(f); if (i >= 0) floaters.splice(i, 1); }; f.rm = rm; floaters.push(f); return f; }
 function clearFloaters(cls) { [...floaters].forEach(f => { if (!cls || f.el.classList.contains(cls)) f.rm(); }); }
-function think(text, key) { $('think').textContent = text; thoughtAt = S.t + 9; key ? playLine(key) : sayThought(text); }
+function think(text, key) { if (window.cutaways?.active) return; $('think').textContent = text; thoughtAt = S.t + 9; key ? playLine(key) : sayThought(text); }
 function pickThought() {
   const n = S.need; let pool = THOUGHTS.gen;
   if (S.apps < 2) pool = THOUGHTS.start; else if (S.dop < 25) pool = THOUGHTS.dop; else if (n.sleep < 20) pool = THOUGHTS.sleep; else if (n.food < 20) pool = THOUGHTS.food; else if (n.social < 20) pool = THOUGHTS.social; else if (n.grass < 20) pool = THOUGHTS.grass; else if (S.apps > 25 && Math.random() < .5) pool = THOUGHTS.late;
@@ -1524,6 +1527,7 @@ function pipSpeak(line){
 }
 function assistant(){director.cue(1);
  const line=pipLines[S.botLine++%pipLines.length];pipSpeak(line);
+ S.pipOpens=(S.pipOpens||0)+1;if(S.pipOpens===1)cutaways.play('29');else if(S.pipOpens===3)cutaways.play('30');
  navPanel('PIP',`<div class="pitch"><strong>“${line}”</strong></div><p class="hint">PIP is an enthusiastic, scripted pair programmer with no fiduciary duty.</p>
  <div class="row"><button id="autoCode" class="pri" ${S.aiAt>S.t?'disabled':''}>${S.aiAt>S.t?'Cooling down · '+Math.ceil(S.aiAt-S.t)+'s':'Generate 35% · $3'}</button><button id="pipPitch">Pitch an app</button></div>
  <div class="row"><button id="joke">Another thought</button><button id="talk">Voice ${S.botVoice?'on':'off'}</button></div>`,'ASSISTANT / ONLINE');
@@ -1540,18 +1544,24 @@ const guests=[
 function visit(manual=false){
  const i=[1,2,0,3][S.guests%4],g=guests[i];
  if(manual&&S.guests>0&&S.t<S.knockAt-29){navPanel('Quiet in the hall',`<p>Next visit in ${Math.ceil(S.knockAt-S.t)} seconds. Even the delivery guy has other plans.</p>`,'FRONT DOOR');return}
+ S.gv=S.gv||[0,0,0,0];const nth=++S.gv[i];
+ const pre=i===1?(nth===1?'01':null):i===2?(nth===1?'24':null):i===0?(nth===1?'07':nth===2?'06':null):(nth===1?'19':null);
+ if(pre&&cutaways.clips[pre].mode==='full'){cutaways.play(pre,show);return}
+ show();if(pre)cutaways.play(pre);
+ function show(){
  tone(784,.45,'sine',.06);tone(622,.62,'sine',.06,.3);
  showPanel(g[0],`<div class="guest pic${i}"></div><p>“${g[2]}”</p><div class="row"><button id="yesGuest" class="pri">${g[3]}</button><button id="noGuest">${g[4]}</button></div>`,g[1]);
  $('panelBack').textContent='Ignore · −5 social';director.cue(i+5);
  function respond(yes){
   if(i===0){S.calls++;changeNeed(yes?'food':'social',yes?40:15)}
-  if(i===1){if(yes){charge('Life',800);S.eaten++;changeNeed('food',60)}else changeNeed('social',-10)}
-  if(i===2){if(yes){changeNeed('social',45);changeNeed('grass',30)}else S.users+=5}
+  if(i===1){if(yes){charge('Life',800);S.eaten++;changeNeed('food',60)}else{changeNeed('social',-10);cutaways.queue('03')}}
+  if(i===2){if(yes){changeNeed('social',45);changeNeed('grass',30)}else{S.users+=5;cutaways.queue('25')}}
   if(i===3){if(yes){charge('Life',2000);changeNeed('social',20)}else addBuff({id:'power',m:.5,dur:12})}
   finish(yes?g[5]:['I lost her at “port.”',g[5],'She found five bugs. All in the logo.','We are now running on vibes.'][i])
  }
  function finish(line){S.guests++;S.knockAt=S.t+66;leaveBoard(line)}
- $('yesGuest').onclick=()=>respond(true);$('noGuest').onclick=()=>respond(false);$('panelBack').onclick=()=>{changeNeed('social',-5);finish('No one’s home. Except all of me.')};
+ $('yesGuest').onclick=()=>respond(true);$('noGuest').onclick=()=>respond(false);$('panelBack').onclick=()=>{changeNeed('social',-5);if(i===2)cutaways.queue('25');finish('No one’s home. Except all of me.')};
+ }
 }
 function studioTick(dt){
  S.work+=dt;S.elapsed+=dt;
@@ -1788,7 +1798,7 @@ function cinematic(t,dt,lens,head,arms,bulb,blue){
 // ================= gameplay =================
 function gain(x) { S.loc += x; S.earned += x; S.progress += x; let k = 0; while (S.progress >= currentCost() && k++ < 4) { S.progress -= currentCost(); ship(); } }
 function ship(worker=null) {director.cue(TEAM.includes(worker)?9+TEAM.indexOf(worker):0);
-  const name = S.building || genName(); S.apps++; S.names.unshift(name); if (S.names.length > 60) S.names.length = 60;
+  const name = S.building || genName(); S.apps++; if (S.apps === 2) cutaways.queue('09'); S.names.unshift(name); if (S.names.length > 60) S.names.length = 60;
   S.sales+=37+Math.floor(Math.sqrt(S.users)*2);
   if(worker){const original=S.pending.shift();resumeProject(original);toast('<b>'+esc(worker)+'</b> shipped '+esc(name)+' while you were busy.');}
   else nextProject();
@@ -1810,6 +1820,7 @@ function advanceStage(st, msg) { curStage = st; if (st >= 3) unlock('space'); if
 function buy(u) {
   if (mode !== 'desk') return; const c = cost(u); if (S.loc < c) return; if (!u.rep && owned(u.id)) return; if (u.fin && S.apps < FINAL_AT) return;
   S.loc -= c; S.up[u.id] = owned(u.id) + 1; sfxBuy(); applyUpgradeVisual(u.id, true);
+  if (u.id === 'mon' && owned('mon') === 1) cutaways.queue('13'); if (u.id === 'copilot') cutaways.queue('36');
   const quips = {kb: 'Yes. Yes. Yes. Clack. Yes.', drink: 'I can hear the tokens now.', mon: 'More screens. More Claudes. Still totally in charge.', duck: 'The duck read the diff. The duck is judging.', copilot: 'You\'re absolutely right! Thank you. I am. I\'m right.', rgb: 'I\'m 50% faster. The lights said so.', standing: 'The lid stays open. In the shower. It has a ziplock now.', intern: 'Agent seven deleted agent four\'s branch. I\'m calling it a reorg.', nightai: 'It codes while I sleep. So now I\'m awake, watching it code.', pivot: 'Same app. Now it\'s an agent. The valuation is an agent too.', chain: 'Nothing happened. My coin\'s up four thousand percent. Who\'s buying?', gpu: 'The closet hums. The power company called it critical infrastructure.'};
   if (quips[u.id]) think(quips[u.id]);
   if (u.fin) startFinale();
@@ -1859,7 +1870,7 @@ const RIVAL_PANIC = [['They shipped ANOTHER one?!', 'v0'], ['No no no, the neigh
 function rivalTick() {
   const R = S.rival; if (S.apps < 1 || mode === 'end' || mode === 'finale') return;
   if (!R.next) R.next = S.t + rand(14, 22);
-  if (S.t > R.next) { R.apps++;director.cue(3); const gap = R.apps - S.apps; R.next = S.t + clamp(26 + gap * 9, 7, 60) * rand(.8, 1.2); rivalFlash = 1;
+  if (S.t > R.next) { R.apps++;director.cue(3);if(R.apps===2)cutaways.queue('15'); const gap = R.apps - S.apps; R.next = S.t + clamp(26 + gap * 9, 7, 60) * rand(.8, 1.2); rivalFlash = 1;
     if (R.apps < S.apps && Math.random() < .15 && mode === 'desk') think('Their light is still on. Mine too. Respect.', 'v4'); }
   const lead = R.apps > S.apps ? 1 : R.apps < S.apps ? -1 : 0;
   if (lead !== R.lead) {
@@ -1881,7 +1892,7 @@ function endSleep(ok, idea) {
   if (mode !== 'sleep') return; mode = 'desk'; $('hud').classList.remove('away'); setPose('sit'); $('mini').classList.remove('on'); clearFloaters('sl');
   if (ok) { S.resisted++; S.slept++; unlock('sleep1'); S.need.sleep = 100; S.clock += 7 * 60; addBuff({id: 'rest', dur: 40, m: 1.5}); S.dop = Math.max(0, S.dop - 15);
     toast(`<b>You slept 7 hours.</b> Well rested: ×1.5 output for 40 seconds.${owned('nightai') ? '<br>The AI kept coding all night. Smug little thing.' : '<br>Nothing got built while you slept. Some people buy an AI for that.'}`); sfxDing(); think('Is this… what feeling okay is like?'); }
-  else { S.caved++; S.jots++; if (S.jots >= 3) unlock('jot3'); S.clock += 40; S.dop = Math.min(100, S.dop + 20); gain(rates().lps * 10 + 20 * (1 + S.apps));
+  else { S.caved++; S.jots++; cutaways.queue('40'); if (S.jots >= 3) unlock('jot3'); S.clock += 40; S.dop = Math.min(100, S.dop + 20); gain(rates().lps * 10 + 20 * (1 + S.apps));
     toast(`<b>You got up to write down: “${esc(idea)}”.</b><br>It's now ${fmtClock().split(' · ')[1]}. The bed is cold. The idea is hot.`); sfxPop(); think('I\'ll just jot it down in CLAUDE.md. Jotting is basically sleeping.'); }
 }
 // ---------- grass minigame ----------
@@ -2016,7 +2027,8 @@ function goodEnding() {
   advanceStage(0); curStage = 0; S.clock = endKind === 'never' ? 13 * 1440 + 2.5 * 60 : Math.floor(S.clock / 1440) * 1440 + 1440 + 4.6 * 60; setPose('lie');
   apps.forEach(m => { m.position.copy(m.userData.home); m.scale.setScalar(m.userData.s); });
   $('cineP').textContent = ''; save();
-  setTimeout(() => vo(E.vo), 2500);
+  cutaways.play(endKind, () => {
+  setTimeout(() => vo(E.vo), 900);
   setTimeout(() => {
     modal(`<h2>${esc(E.h)}</h2><p>${esc(E.p)}</p><p class="hint">${esc(E.r)}</p>
     <div class="endstats"><div><b>${S.apps}</b>apps shipped</div><div><b>${fmt(S.users)}</b>users (one of them is Mom)</div><div><b>${S.rival.apps}</b>apps shipped by the neighbor</div><div><b>${S.slept}</b>nights actually slept</div><div><b>${S.quits}</b>failed attempts to quit</div><div><b>${S.calls}</b>calls to Mom</div><div><b>${fmt(S.clicks)}</b>keys mashed</div><div><b>${ACHS.size}/${ACH.length}</b>trophies</div></div>
@@ -2026,11 +2038,12 @@ function goodEnding() {
     $('copyNight').onclick = () => { const b = $('copyNight'), tx = shareText();
       const fail = () => { const ta = $('shareTx'); ta.focus(); ta.select(); b.textContent = 'Selected: press copy'; };
       try { navigator.clipboard.writeText(tx).then(() => { b.textContent = 'Copied!'; }, fail); } catch (e) { fail(); } };
-  }, 2500);
+  }, 900);
+  }, {again: true});
 }
 function relapse() {
   unlock('relapse'); endKind = ''; const r = S.relapse + 1; const keep = {resisted: S.resisted};
-  S = fresh(r); Object.assign(S, keep); initialProjects();S.building = 'Finishr v2.0';chooseView(0); rebuildWorld(); mode = 'desk'; $('hud').classList.remove('hide'); $('cine').classList.remove('on');
+  S = fresh(r); Object.assign(S, keep); cutaways.reset(); initialProjects();S.building = 'Finishr v2.0';chooseView(0); rebuildWorld(); mode = 'desk'; $('hud').classList.remove('hide'); $('cine').classList.remove('on');
   toast(`<b>Relapse #${r}.</b> You said that last time. Permanent output bonus: ×${1 + r}.`, {ms: 8000}); think('Okay but THIS one is different.'); save();
 }
 function rebuildWorld() {
@@ -2060,7 +2073,7 @@ function rebuildWorld() {
   ]});
  }
 
-function tick(dt) {if(safeDesk()&&director.run(muted))return;
+function tick(dt) {if(cutaways.blocking)return;if(safeDesk()&&cutaways.run())return;if(safeDesk()&&!cutaways.active&&director.run(muted))return;
   if(shot||modalOn())return;
   S.t += dt; S.clock += dt * (mode === 'end' ? (endKind === 'never' ? 0 : 4) : 1.5);
   if (mode === 'end' || mode === 'finale') return;
@@ -2243,7 +2256,7 @@ $('b-sleep').onclick = startSleep; $('b-food').onclick = eat; $('b-social').oncl
 $('refresh').onclick = () => { if (refreshCd > S.t || mode !== 'desk') return; refreshCd = S.t + 6; S.refresh++; if (S.refresh >= 25) unlock('refresh25'); S.dop = Math.min(100, S.dop + 6); const msgs = ['Still ' + fmt(S.users) + ' users. Refreshing again feels productive.', 'Daily actives: you, Mom and an agent you forgot to stop.', 'Someone in Belgium opened it for 0.4 seconds.', 'Bounce rate: 100%. They bounced so hard.', 'Session length: 3 seconds. A deep connection.'];
   const sp = toScreen(laptopWorld()); pop(sp.x, sp.y - 50, '+6 dopamine', 'big'); if (S.refresh % 3 === 1) toast(esc(pick(msgs))); sfxPop(); };
 $('quit').onclick = quit;
-$('mute').onclick = () => { muted = !muted; $('mute').textContent = muted ? 'Sound off' : 'Sound on'; $('mute').setAttribute('aria-pressed', muted); if(muted)window.speechSynthesis?.cancel(); if (muted && AC) AC.suspend(); if (muted && voNow) { voNow.pause(); hideCap(); } if (muted && thNow) thNow.pause(); };
+$('mute').onclick = () => { muted = !muted; cutaways.mute(muted); $('mute').textContent = muted ? 'Sound off' : 'Sound on'; $('mute').setAttribute('aria-pressed', muted); if(muted)window.speechSynthesis?.cancel(); if (muted && AC) AC.suspend(); if (muted && voNow) { voNow.pause(); hideCap(); } if (muted && thNow) thNow.pause(); };
 $('shopBtn').onclick = () => $('shop').classList.toggle('open');
 document.addEventListener('pointerdown', e => { if (innerWidth <= 860 && $('shop').classList.contains('open') && !e.target.closest('#shop') && !e.target.closest('#shopBtn') && !e.target.closest('#typeBtn')) $('shop').classList.remove('open'); });
 function resize() { const w = innerWidth, h = innerHeight; document.body.classList.toggle('touch', w <= 860); renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); bloom.resolution.set(w / 2, h / 2); if (gtao) gtao.setSize(w, h); }
@@ -2258,12 +2271,12 @@ function initialProjects(){
  S.building='Finishr';
  S.pending=['Nap Map','To-Do: The Sequel','Find My Coffee','Detroit Drift','Ghost Gym','Snooze Court','MomOS'].map((name,i)=>({name,budget:100,progress:[92,48,28,61,12,34,79][i],parked:0,elapsed:[233,151,43,162,34,94,218][i]}));
 }
-function begin(fromSave) {director.reset();
+function begin(fromSave) {director.reset();cutaways.reset(S.cuts||[]);
   if(!fromSave)initialProjects();
   voPreload(); musStart(); mode = 'desk'; closeModal(); $('hud').classList.remove('hide'); ac(); canvas.focus();
   if (!S.building) S.building = genName();
   nextEvent = S.t + rand(45, 60); nextShiny = S.t + rand(30, 50);
-  if (!fromSave) { showCap('It\'s 11:47 PM! You have a hoodie, Claude in one tab, ChatGPT in another, Antigravity open just in case, and a laptop that hasn\'t closed since the first Trump administration! Just one prompt. Then bed. Totally. Definitely.'); vo('intro', () => setTimeout(hideCap, 600)); think('One prompt. Then bed. Seven of these don’t count.');  }
+  if (!fromSave) { cutaways.play('open', () => { showCap('It\'s 11:47 PM! You have a hoodie, Claude in one tab, ChatGPT in another, Antigravity open just in case, and a laptop that hasn\'t closed since the first Trump administration! Just one prompt. Then bed. Totally. Definitely.'); vo('intro', () => setTimeout(hideCap, 600)); think('One prompt. Then bed. Seven of these don’t count.'); });  }
   else { const away = (Date.now() - (S.saved || Date.now())) / 1000; if (away > 60) { if (owned('nightai')) { const x = rates().lps * Math.min(away, 7200) * .5; gain(x); toast(`<b>Welcome back.</b> While you were gone, your AI wrote ${fmt(x)} lines. It did not sleep either.`); } else toast(`<b>Welcome back.</b> You were gone ${Math.round(away / 60)} minutes. Nothing got built. Some people buy an AI for that.`); } }
 }
 function intro(saved) {
@@ -2287,7 +2300,7 @@ function start(data) {
     if(mode==='intro'){requestAnimationFrame(frame);return}
     tick(dt);
     animate(dt);
-    if (screenDirty || Math.floor(now / 500) !== Math.floor((now - dt * 1000) / 500)) { drawScreen(now / 1000); screenDirty = false; }
+    if (screenDirty || window.cutaways?.screenVideo || Math.floor(now / 500) !== Math.floor((now - dt * 1000) / 500)) { drawScreen(now / 1000); screenDirty = false; }
     composer.render();
     if (now > hudAt) { hudAt = now + 120; if (mode !== 'intro') updateHud(); }
     if (now > saveAt) { saveAt = now + 5000; if (mode === 'desk') save(); }
