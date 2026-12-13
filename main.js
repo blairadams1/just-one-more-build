@@ -62,19 +62,19 @@ const THOUGHTS = {
 
 // ================= upgrades =================
 const UPS = [
-  {id:'kb',name:'Mechanical keyboard',d:'+1 line per keystroke. You no longer type code. You type “yes” very loudly.',base:15,rep:1,click:1},
-  {id:'drink',name:'Energy drink',d:'+2 lines/s, and you tire 6% slower. Tastes like a battery that believes in you. Comes with its own button.',base:60,rep:1,lps:2},
-  {id:'mon',name:'Another monitor',d:'+9 lines/s. One for Claude, one for ChatGPT, one for Antigravity to argue with both.',base:240,rep:1,lps:9},
-  {id:'duck',name:'Rubber duck',d:'All output ×1.3. It used to hear your problems. Now it hears you explain Claude’s.',base:700,mult:1.3},
-  {id:'copilot',name:'Claude Max plan',d:'+45 lines/s. $200 a month to hear “You’re absolutely right!” on demand.',base:2000,rep:1,lps:45},
-  {id:'rgb',name:'RGB everything',d:'All output ×1.5. Scientifically proven, by the RGB company. Gold option available for the Oval Office.',base:7000,mult:1.5},
-  {id:'standing',name:'Lid stays open forever',d:'All output ×1.2. The laptop goes to dinner, the car, the shower and one funeral (a Zoom). The agents must never sleep.',base:18000,mult:1.2},
-  {id:'intern',name:'Twelve agents in worktrees',d:'+260 lines/s. They never sleep and constantly overrule each other. Basically a Cabinet meeting.',base:26000,rep:1,lps:260},
-  {id:'nightai',name:'--dangerously-skip-permissions',d:'Output ×1.5, and code keeps shipping while you sleep or touch grass. Claude stops asking. About anything. Tell it to keep going until it\'s done, then go to bed.',base:70000,mult:1.5},
-  {id:'pivot',name:'Pivot to agentic',d:'Output ×2 and users ×2. Same app. The word “agent” on every slide.',base:200000,mult:2,umult:2},
-  {id:'chain',name:'Launch a memecoin',d:'Does nothing. Users ×3 anyway. Worked for a president. Works for a to-do app.',base:450000,umult:3},
-  {id:'gpu',name:'GPU cluster in the closet',d:'+2,400 lines/s. You run open-weights models locally now. The room is 41°C. The closet now qualifies for a data center tax break.',base:600000,rep:1,lps:2400},
-  {id:'final',name:'The app that builds apps',d:'The last app you will ever need to build. Claude says probably. Claude is absolutely right.',base:350000,fin:1}
+  {id:'kb',icon:'🎹',name:'Clicky keyboard',d:'You type “yes” louder now.',base:15,rep:1,click:1},
+  {id:'drink',icon:'🥫',name:'Energy drink',d:'Tastes like a battery with a dream.',base:60,rep:1,lps:2},
+  {id:'mon',icon:'🖥️',name:'Another monitor',d:'One per AI. They argue.',base:240,rep:1,lps:9},
+  {id:'duck',icon:'🦆',name:'Rubber duck',d:'Judges your code. Silently.',base:700,mult:1.3},
+  {id:'copilot',icon:'🤖',name:'Claude Max plan',d:'$200 a month of “You’re absolutely right!”',base:2000,rep:1,lps:45},
+  {id:'rgb',icon:'🌈',name:'RGB everything',d:'Rainbow lights. +50% speed. Science.',base:7000,mult:1.5},
+  {id:'standing',icon:'💻',name:'Lid never closes',d:'It showers with you now.',base:18000,mult:1.2},
+  {id:'intern',icon:'👯',name:'Twelve agents',d:'They overrule each other. Like Congress.',base:26000,rep:1,lps:260},
+  {id:'nightai',icon:'⚠️',name:'Skip all permissions',d:'Claude stops asking. Codes while you sleep.',base:70000,mult:1.5},
+  {id:'pivot',icon:'📈',name:'Pivot to agentic',d:'Same app. New buzzword.',base:200000,mult:2,umult:2},
+  {id:'chain',icon:'🪙',name:'Launch a memecoin',d:'Does nothing. Worked for a president.',base:450000,umult:3},
+  {id:'gpu',icon:'🔥',name:'GPU closet',d:'Local models. The room is 41°C.',base:600000,rep:1,lps:2400},
+  {id:'final',icon:'🚀',name:'The app that builds apps',d:'The last app you’ll ever need. Probably.',base:350000,fin:1}
 ];
 const FINAL_AT = 45;
 const owned = id => S.up[id] || 0;
@@ -112,7 +112,7 @@ function genName() {
 }
 
 // ================= audio =================
-let AC = null, muted = false;
+let AC = null, muted = false, narrOn = false;
 function ac() { if (muted) return null; if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (AC.state === 'suspended') AC.resume().catch(() => {}); return AC; }
 function tone(f, d = .1, type = 'sine', v = .05, when = 0, slide = 0) {
   const a = ac(); if (!a) return; const t = a.currentTime + when; const o = a.createOscillator(), g = a.createGain();
@@ -132,7 +132,7 @@ const sfxBuy = () => { tone(660, .08, 'square', .03); tone(990, .12, 'square', .
 const sfxPop = () => tone(880, .12, 'sine', .05, 0, 1.6);
 
 // ---------- narration (ElevenLabs voice files in vo/) ----------
-const VO_KEYS = ['intro', 'c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'end', 's1', 's2', 's3', 'gn', 'q0', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
+const VO_KEYS = ['n0', 'n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'intro', 'c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'end', 's1', 's2', 's3', 'gn', 'q0', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
 const voCache = {}; let voNow = null;
 function voGet(k) { if (!voCache[k]) { const a = new Audio(window.embeddedVoices?.[k] || 'vo/' + k + '.mp3'); a.preload = 'auto'; voCache[k] = a; } return voCache[k]; }
 function voPreload() { try { VO_KEYS.forEach(voGet); } catch (e) {} }
@@ -706,18 +706,18 @@ function drawScreen(t) {
 // ================= UI =================
 const NEEDS = [{k: 'sleep', n: 'Sleep', b: 'Go to bed'}, {k: 'food', n: 'Food', b: 'Eat something'}, {k: 'social', n: 'Social', b: 'Call Mom'}, {k: 'grass', n: 'Grass', b: 'Touch grass'}];
 $('needs').innerHTML = NEEDS.map(n => `<div class="need" id="n-${n.k}"><span>${n.n}</span><div class="bar"><i></i></div><button id="b-${n.k}">${n.b}</button></div>`).join('');
-$('ups').innerHTML = UPS.map(u => `<button class="up${u.fin ? ' fin' : ''}" id="u-${u.id}"><span class="n">${esc(u.name)}<span class="o"></span></span><span class="c"></span><span class="d">${esc(u.d)}</span></button>`).join('');
+const upFx = u => u.fin ? 'the end' : u.click ? '+' + u.click + '/key' : u.lps ? '+' + fmt(u.lps) + '/s' : u.mult ? '×' + u.mult : u.umult ? 'users ×' + u.umult : '';
+$('ups').innerHTML = UPS.map(u => `<button class="up${u.fin ? ' fin' : ''}" id="u-${u.id}"><span class="i">${u.icon || '✦'}</span><span class="n">${esc(u.name)}<span class="o"></span></span><span class="c"></span><span class="d">${esc(u.d)}</span><span class="fx">${upFx(u)}</span></button>`).join('');
 UPS.forEach(u => $('u-' + u.id).addEventListener('click', () => buy(u)));
 function shopVisible(u) { if (u.fin) return S.apps >= FINAL_AT - 5 || owned('final'); const i = UPS.indexOf(u); return owned(u.id) > 0 || S.earned >= u.base * 0.35 || i === 0 || (i > 0 && (owned(UPS[i - 1].id) > 0 && S.earned >= u.base * 0.12)); }
 function updateShop() {
   let affordable = 0;
-  for (const u of UPS) { const el = $('u-' + u.id); const vis = shopVisible(u); el.style.display = vis ? '' : 'none'; if (!vis) continue;
-    const c = cost(u), n = owned(u.id), done = !u.rep && n > 0; const locked = u.fin && S.apps < FINAL_AT;
+  for (const u of UPS) { const el = $('u-' + u.id); const c = cost(u), n = owned(u.id), done = !u.rep && n > 0; const vis = shopVisible(u) && !(done && !u.fin); el.style.display = vis ? '' : 'none'; if (!vis) continue; const locked = !!u.fin && S.apps < FINAL_AT;
     el.querySelector('.c').textContent = done ? 'Owned' : locked ? `needs ${FINAL_AT} apps` : fmt(c);
     el.querySelector('.o').textContent = u.rep && n ? ' ×' + n : '';
     const can = !done && !locked && S.loc >= c && mode === 'desk';
     el.disabled = !can;
-    el.classList.toggle('can', can); el.classList.toggle('lock', locked); if (can) affordable++; }
+    el.classList.toggle('can', !!can); el.classList.toggle('lock', !!locked); if (can) affordable++; }
   $('shopBtn').textContent = affordable ? `Upgrades (${affordable})` : 'Upgrades';
 }
 function fmtClock() { const m = Math.floor(S.clock) % 1440, h = Math.floor(m / 60), mm = m % 60; const ap = h >= 12 ? 'PM' : 'AM', h12 = h % 12 || 12; return `Day ${Math.floor(S.clock / 1440) + 1} · ${h12}:${String(mm).padStart(2, '0')} ${ap}`; }
@@ -725,7 +725,8 @@ function updateHud() {
   const r = rates();
   $('loc').textContent = fmt(S.loc);
   $('rate').textContent = `${(r.lps+Math.min(10,currentCost()*.002)).toFixed(r.lps<1?2:1)} per second · ${fmt(r.click)} per keystroke`;
-  $('meta').textContent = `${fmtClock()} · ${rankOf(S.apps)}` + (S.apps ? ` · Neighbor: ${S.rival.apps}` : '');
+  $('meta').textContent = `${fmtClock()} · ${rankOf(S.apps)}`;
+  { const you = S.apps, him = S.rival.apps, r = $('race'); r.innerHTML = `<span>🏁 Race</span><b class="me">You ${you}</b><b class="him">Neighbor ${him}</b>`; r.className = you > him ? 'lead' : you < him ? 'behind' : ''; }
   const c = currentCost(), pct = clamp(S.progress / c, 0, 1);
   $('building').textContent = 'Now building: ' + S.building; $('shipPct').textContent = Math.floor(pct * 100) + '%'; $('shipBar').style.width = pct * 100 + '%';
   $('dopBar').style.width = S.dop + '%'; $('dopState').textContent = dopWord(); $('dopBox').classList.toggle('hi', S.dop >= 75);
@@ -750,7 +751,7 @@ function pop(x, y, text, cls = '') { const fx = $('fx'); if (fx.children.length 
 const floaters = []; // {el, p}
 function floatBtn(p, text, cls, onClick, life) { const el = document.createElement('button'); el.className = 'idea ' + cls; el.textContent = text; el.onclick = e => { e.stopPropagation(); onClick(); rm(); }; $('fx').appendChild(el); const f = {el, p, until: performance.now() + life * 1000, rm: null}; const rm = () => { el.remove(); const i = floaters.indexOf(f); if (i >= 0) floaters.splice(i, 1); }; f.rm = rm; floaters.push(f); return f; }
 function clearFloaters(cls) { [...floaters].forEach(f => { if (!cls || f.el.classList.contains(cls)) f.rm(); }); }
-function think(text, key) { if (window.cutaways?.active) return; $('think').textContent = text; thoughtAt = S.t + 9; key ? playLine(key) : sayThought(text); }
+function think(text, key) { if (window.cutaways?.active || narrOn) return; $('think').textContent = text; thoughtAt = S.t + 9; key ? playLine(key) : sayThought(text); }
 function pickThought() {
   const n = S.need; let pool = THOUGHTS.gen;
   if (S.apps < 2) pool = THOUGHTS.start; else if (S.dop < 25) pool = THOUGHTS.dop; else if (n.sleep < 20) pool = THOUGHTS.sleep; else if (n.food < 20) pool = THOUGHTS.food; else if (n.social < 20) pool = THOUGHTS.social; else if (n.grass < 20) pool = THOUGHTS.grass; else if (S.apps > 25 && Math.random() < .5) pool = THOUGHTS.late;
@@ -762,18 +763,23 @@ const modalOn = () => director.active||$('ov').classList.contains('on');
 
 // Each unfinished app keeps the budget it had when Dev started it.
 const pitches = [
- ['Fridge Witness','Take a picture every time I open the fridge. Play them back as a documentary about a man who believes cheese regenerates.'],
+ ['Sleep, the App','It’s a black screen. It costs $9 a month. It’s the only thing that has ever worked.'],
  ['Tab Dad','A tiny dad walks across my browser closing tabs and asking if I’m paying to heat the whole internet.'],
- ['Concepts of a Plan','A to-do list with no tasks. Only concepts of a plan. Every deadline is “in two weeks.” Forever.'],
- ['Lid Alert','Screams if anyone tries to close my laptop. The agents are running. The agents need me. I need the agents.'],
- ['Pitch Please','Shark Tank for my shower thoughts. The investors are three rubber ducks and a memecoin. The memecoin is up.'],
- ['Ghost Gym','An AR personal trainer who spots you on the couch and quietly cancels your membership.'],
- ['Detroit Drift','A racing game where you dodge potholes on Woodward. The final boss is a second, slightly larger pothole.'],
- ['Is This A Meeting?','Listens for “let’s circle back” and turns the rest of the call into an email.'],
+ ['Uber for Excuses','A guy in a Prius drives to my boss and explains why I’m late. Surge pricing on Mondays.'],
+ ['Rent-a-Mom','Someone asks if you’ve eaten. $4.99. The disappointed sigh is an in-app purchase.'],
  ['Snooze Court','Before the alarm shuts off, I have to convince a jury of twelve well-rested people that I deserve five more minutes.'],
- ['Bread Deadlines','A calendar synced to the expiration date on my bread. Finally, a deadline I can smell.'],
- ['One More Build','A game about a guy who keeps making apps instead of finishing his game. Claude, ChatGPT and Antigravity are all building it. Separately. Hang on. Who’s typing?'],
- ['MomOS','Replaces every error message with “Did you eat?” Honestly, that fixes more bugs than Claude does.']
+ ['Ghost My Group Chat','An AI that replies “haha so true” to everything so my friends think I’m still alive.'],
+ ['Is It Agentic?','Point your camera at anything. It says yes. Already raised $40 million.'],
+ ['LinkedIn for Dogs','Fetch: expert. Ball: expert. “Open to treats.” Already has more connections than me.'],
+ ['Fridge Witness','Films every time I open the fridge and plays it back as a documentary about a man who believes cheese regenerates.'],
+ ['Pigeon Prime','Same-day delivery by pigeon. Your package arrives. Sometimes it’s even your package.'],
+ ['Commit Therapy','Rewrites my commit messages from “fix” to “I am doing my best and that is enough.”'],
+ ['Tariff on Bugs','Every bug now costs 145% more to exist. The bugs are negotiating. The bugs are winning.'],
+ ['DoorDash My Own Fridge','Orders my leftovers from my own kitchen. Leo still delivers them. He has questions.'],
+ ['Plant Custody','A shared-custody app for houseplants. Jules gets weekends. The fern has a lawyer.'],
+ ['Reply-All Shield','Detects “Reply All” and gently takes the mouse out of my hand like a lifeguard.'],
+ ['MomOS','Replaces every error message with “Did you eat?” Honestly, that fixes more bugs than Claude does.'],
+ ['One More Build','A game about a guy who keeps making apps instead of finishing his game. Claude, ChatGPT and Antigravity are all building it. Separately. Hang on. Who’s typing?']
 ];
 const aside = ['I’ll just buy the domain. And the .ai. And the memecoin.','The logo came to me fully formed. Gold. Very large letters.','Claude can finish both by yesterday.','I wrote a CLAUDE.md. That counts as a plan.','This one needs a cinematic universe.','I need another agent. Or a twin.'];
 let closeShot=false,wide=false;
@@ -807,7 +813,7 @@ function board(){
  ${list.map((p,i)=>`<button class="liveRow" data-slot="${i}" ${i?'':'disabled'}><span>${esc(p.name)}<small>${i?(p.worker?esc(p.worker)+' · 2%/s':'Background · 0.2%/s · archives in '+Math.max(0,Math.ceil(90-S.t+(p.parked??S.t)))+'s'):'Foreground · typing'}</small></span> <b>${marker(p)}</b><i style="width:${marker(p)}"></i></button>`).join('')}
  <button id="back">Back to coding</button>`);
  const advance=()=>{S.pitch++;S.nextPitch=S.clicks+Math.max(13,43-S.pending.length*2)+Math.floor(Math.random()*8)};
- $('pivot').onclick=()=>{
+ $('pivot').onclick=()=>{cutaways.queue('r09');
    const parked=snapshot();parked.worker=nextDev();S.pending.unshift(parked);charge('Domains',1200);resumeProject({name,domain:1200,progress:0,budget:shipCost(S.apps)});
    S.pivots++;S.dop=Math.min(100,S.dop+20);advance();sfxShip();burst(laptopWorld());
    leaveBoard(S.pending.length===8?'My side project has a side project.':pick(aside));
@@ -1553,10 +1559,10 @@ function visit(manual=false){
  showPanel(g[0],`<div class="guest pic${i}"></div><p>“${g[2]}”</p><div class="row"><button id="yesGuest" class="pri">${g[3]}</button><button id="noGuest">${g[4]}</button></div>`,g[1]);
  $('panelBack').textContent='Ignore · −5 social';director.cue(i+5);
  function respond(yes){
-  if(i===0){S.calls++;changeNeed(yes?'food':'social',yes?40:15)}
+  if(i===0){S.calls++;changeNeed(yes?'food':'social',yes?40:15);if(!yes)cutaways.queue('r03')}
   if(i===1){if(yes){charge('Life',800);S.eaten++;changeNeed('food',60)}else{changeNeed('social',-10);cutaways.queue('03')}}
   if(i===2){if(yes){changeNeed('social',45);changeNeed('grass',30)}else{S.users+=5;cutaways.queue('25')}}
-  if(i===3){if(yes){charge('Life',2000);changeNeed('social',20)}else addBuff({id:'power',m:.5,dur:12})}
+  if(i===3){if(yes){charge('Life',2000);changeNeed('social',20)}else addBuff({id:'power',m:.5,dur:12});cutaways.queue(yes?'r05':'r06')}
   finish(yes?g[5]:['I lost her at “port.”',g[5],'She found five bugs. All in the logo.','We are now running on vibes.'][i])
  }
  function finish(line){S.guests++;S.knockAt=S.t+66;leaveBoard(line)}
@@ -1870,7 +1876,7 @@ const RIVAL_PANIC = [['They shipped ANOTHER one?!', 'v0'], ['No no no, the neigh
 function rivalTick() {
   const R = S.rival; if (S.apps < 1 || mode === 'end' || mode === 'finale') return;
   if (!R.next) R.next = S.t + rand(14, 22);
-  if (S.t > R.next) { R.apps++;director.cue(3);if(R.apps===2)cutaways.queue('15'); const gap = R.apps - S.apps; R.next = S.t + clamp(26 + gap * 9, 7, 60) * rand(.8, 1.2); rivalFlash = 1;
+  if (S.t > R.next) { R.apps++;director.cue(3);if(R.apps===2)cutaways.queue('15');if(R.apps===1){toast('<b>The neighbor just shipped an app.</b> Race: you '+S.apps+' · neighbor 1.');if(!voNow||voNow.paused||voNow.ended)vo('n6')} const gap = R.apps - S.apps; R.next = S.t + clamp(26 + gap * 9, 7, 60) * rand(.8, 1.2); rivalFlash = 1;
     if (R.apps < S.apps && Math.random() < .15 && mode === 'desk') think('Their light is still on. Mine too. Respect.', 'v4'); }
   const lead = R.apps > S.apps ? 1 : R.apps < S.apps ? -1 : 0;
   if (lead !== R.lead) {
@@ -1937,7 +1943,7 @@ function callMom(incoming) {
   const finish = () => { if (voNow) voNow.pause(); S.need.social = Math.min(100, S.need.social + 60); closeModal(); toast('<b>Call ended.</b> Social restored. Mom says to wear a jacket, which is unrelated but true.'); };
   modal(`<div class="guest pic0"></div><div class="who">${incoming ? 'Incoming call — Mom' : 'Calling Mom…'}</div><h2>Mom</h2><div class="worry">Mom's worry level <b>${'●'.repeat(wl)}${'○'.repeat(5 - wl)}</b></div><div class="chat" id="chat"><div class="msg mom">${esc(c.m)}</div></div><div class="row" id="opts">${c.o.map((o, i) => `<button data-i="${i}" class="${i ? '' : 'pri'}">${esc(o[0])}</button>`).join('')}</div>`);
   vo(`m${ci}_0`);
-  $('opts').querySelectorAll('button').forEach(b => b.onclick = () => { const k = +b.dataset.i, o = c.o[k]; const ch = $('chat');
+  $('opts').querySelectorAll('button').forEach(b => b.onclick = () => { const k = +b.dataset.i, o = c.o[k]; const ch = $('chat'); if (/memecoin/i.test(o[0])) cutaways.queue('r07');
     ch.insertAdjacentHTML('beforeend', `<div class="msg me">${esc(o[0])}</div><div class="msg mom">${esc(o[1])}</div>`);
     vo(`m${ci}_${k + 1}`, () => { if (!$('chat')) return; $('chat').insertAdjacentHTML('beforeend', '<div class="msg mom">Love you. Go to bed.</div>'); vo('mbye'); });
     $('opts').innerHTML = '<button class="pri" id="hang">Love you too. (I will not go to bed.)</button>'; $('hang').onclick = finish; });
@@ -2073,7 +2079,7 @@ function rebuildWorld() {
   ]});
  }
 
-function tick(dt) {if(cutaways.blocking)return;if(safeDesk()&&cutaways.run())return;if(safeDesk()&&!cutaways.active&&director.run(muted))return;
+function tick(dt) {if(cutaways.blocking||narrOn)return;if(safeDesk()&&cutaways.run())return;if(safeDesk()&&!cutaways.active&&director.run(muted))return;
   if(shot||modalOn())return;
   S.t += dt; S.clock += dt * (mode === 'end' ? (endKind === 'never' ? 0 : 4) : 1.5);
   if (mode === 'end' || mode === 'finale') return;
@@ -2221,7 +2227,7 @@ function animate(dt) {
   heroStudio.update(t,dt,blink);if(inYard())graveStage.render(t);
   // dom anchors
   const th2 = $('think'); if (mode === 'desk' && !lidShut) { const hp = toScreen(D.headG.getWorldPosition(V3()).add(V3(0, .45, 0))); th2.style.opacity = 1; th2.style.left = (clamp(hp.x + 60,90,innerWidth-90)) + 'px'; th2.style.top = (hp.y - 25) + 'px'; } else th2.style.opacity = 0;
-  const rt = $('rivalTag'); if (mode === 'desk' && S.apps >= 1) { const rp = toScreen(rivalTagP.clone().add(V3(0, world.position.y, 0))); rt.style.opacity = rp.ok ? 1 : 0; rt.style.left = rp.x + 'px'; rt.style.top = rp.y + 'px'; $('rivalN').textContent = S.rival.apps; rt.classList.toggle('ahead', S.rival.apps > S.apps); } else rt.style.opacity = 0;
+  const rt = $('rivalTag'); if (mode === 'desk') { const rp = toScreen(rivalTagP.clone().add(V3(0, world.position.y, 0))); rt.style.opacity = rp.ok ? 1 : 0; rt.style.left = rp.x + 'px'; rt.style.top = rp.y + 'px'; $('rivalN').textContent = S.rival.apps; rt.classList.toggle('ahead', S.rival.apps > S.apps); } else rt.style.opacity = 0;
   const now = performance.now(); [...floaters].forEach(f => { if (now > f.until) { f.rm(); return; } const s = toScreen(f.p.clone().add(V3(0, world.position.y, 0))); f.el.style.left = s.x + 'px'; f.el.style.top = s.y + 'px'; });
 }
 
@@ -2252,7 +2258,9 @@ addEventListener('keydown', e => {
   const tag = document.activeElement && document.activeElement.tagName; if (tag === 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) return;
   if (e.key.length === 1 || e.key === 'Enter' || e.key === 'Backspace') { if (e.key === ' ') e.preventDefault(); ac(); type(); }
 });
-$('b-sleep').onclick = startSleep; $('b-food').onclick = eat; $('b-social').onclick = () => callMom(false); $('b-grass').onclick = startGrass;
+// each need button plays its scene the first time that night, then does its normal thing
+const needScene = (id, act) => () => { if (mode !== 'desk' || micro || lidShut || modalOn()) return act(); cutaways.play(id, act); };
+$('b-sleep').onclick = needScene('bed', startSleep); $('b-food').onclick = needScene('eat', eat); $('b-social').onclick = needScene('call', () => callMom(false)); $('b-grass').onclick = needScene('grass', startGrass);
 $('refresh').onclick = () => { if (refreshCd > S.t || mode !== 'desk') return; refreshCd = S.t + 6; S.refresh++; if (S.refresh >= 25) unlock('refresh25'); S.dop = Math.min(100, S.dop + 6); const msgs = ['Still ' + fmt(S.users) + ' users. Refreshing again feels productive.', 'Daily actives: you, Mom and an agent you forgot to stop.', 'Someone in Belgium opened it for 0.4 seconds.', 'Bounce rate: 100%. They bounced so hard.', 'Session length: 3 seconds. A deep connection.'];
   const sp = toScreen(laptopWorld()); pop(sp.x, sp.y - 50, '+6 dopamine', 'big'); if (S.refresh % 3 === 1) toast(esc(pick(msgs))); sfxPop(); };
 $('quit').onclick = quit;
@@ -2271,12 +2279,39 @@ function initialProjects(){
  S.building='Finishr';
  S.pending=['Nap Map','To-Do: The Sequel','Find My Coffee','Detroit Drift','Ghost Gym','Snooze Court','MomOS'].map((name,i)=>({name,budget:100,progress:[92,48,28,61,12,34,79][i],parked:0,elapsed:[233,151,43,162,34,94,218][i]}));
 }
+
+// ---------- narrated intro: a new model dropped, the race is on, meet the neighbor ----------
+const NARR = [
+ {k: 'n0', art: '<div class="nbadge">NEW MODEL<br><span>JUST DROPPED</span></div>', t: '11:47 PM', p: 'A brand-new AI model just dropped.'},
+ {k: 'n1', still: 'c0', t: 'This is Dev', p: 'He promised his mom he’d go to bed. He meant it. Mostly.'},
+ {k: 'n2', art: '<div class="nbadge race">THE RACE<br><span>IS ON</span></div>', t: 'Build something cool, first', p: 'Whoever ships the coolest thing with the new model wins the internet. For about a day.'},
+ {k: 'n3', still: 'c3', t: 'The Neighbor', p: 'Across the street. Orange hoodie. Same model. Zero chill. He hasn’t closed his laptop either.'},
+ {k: 'n4', art: '<div class="nloop"><b>⌨️ Type</b><i>→</i><b>💾 Code</b><i>→</i><b>📦 Apps</b><i>→</i><b>⬆️ Upgrades</b></div>', t: 'How it works', p: 'Type to write code. Code ships apps. Apps buy upgrades. Upgrades write more code.'},
+ {k: 'n5', art: '<div class="nloop goals"><b>🍕 Fed</b><b>💬 Social</b><b>😴 Rested</b><b>🏁 Beat him</b></div>', t: 'Your night', p: 'Keep Dev fed, social and somewhat rested. Ship more apps than the neighbor. Try to go to bed.'}
+];
+function narrate(done) {
+  narrOn = true; thNow?.pause(); $('think').textContent = '';
+  let i = -1, timer = 0, over = false; const el = document.createElement('div'); el.id = 'narr';
+  el.innerHTML = '<div class="ncard"><div class="nart"></div><div class="ntext"><small></small><h2></h2><p></p><div class="ndots">' + NARR.map(() => '<i></i>').join('') + '</div><div class="row"><button class="pri" id="nNext">Next ▸</button><button id="nSkip">Skip intro</button></div></div></div>';
+  document.body.appendChild(el);
+  const finish = () => { if (over) return; over = true; narrOn = false; clearTimeout(timer); if (voNow) voNow.pause(); el.classList.add('out'); setTimeout(() => el.remove(), 450); S.introDone = true; save(); done && done(); };
+  const step = () => { clearTimeout(timer); if (++i >= NARR.length) return finish(); const n = NARR[i];
+    el.querySelector('.nart').innerHTML = n.still && window.stills?.[n.still] ? '<img alt="" src="' + window.stills[n.still] + '">' : n.art || '';
+    el.querySelector('small').textContent = (i + 1) + ' / ' + NARR.length; el.querySelector('h2').textContent = n.t; el.querySelector('p').textContent = n.p;
+    el.querySelectorAll('.ndots i').forEach((d, j) => d.classList.toggle('on', j <= i));
+    const ref = i; el.querySelector('.ncard').classList.remove('in'); void el.offsetWidth; el.querySelector('.ncard').classList.add('in');
+    const next = () => { if (ref === i && !over) timer = setTimeout(step, 700); };
+    if (muted) timer = setTimeout(step, Math.max(3500, n.p.length * 60)); else vo(n.k, next);
+  };
+  el.querySelector('#nNext').onclick = step; el.querySelector('#nSkip').onclick = finish;
+  step();
+}
 function begin(fromSave) {director.reset();cutaways.reset(S.cuts||[]);
   if(!fromSave)initialProjects();
   voPreload(); musStart(); mode = 'desk'; closeModal(); $('hud').classList.remove('hide'); ac(); canvas.focus();
   if (!S.building) S.building = genName();
   nextEvent = S.t + rand(45, 60); nextShiny = S.t + rand(30, 50);
-  if (!fromSave) { cutaways.play('open', () => { showCap('It\'s 11:47 PM! You have a hoodie, Claude in one tab, ChatGPT in another, Antigravity open just in case, and a laptop that hasn\'t closed since the first Trump administration! Just one prompt. Then bed. Totally. Definitely.'); vo('intro', () => setTimeout(hideCap, 600)); think('One prompt. Then bed. Seven of these don’t count.'); });  }
+  if (!fromSave) { cutaways.play('open', () => narrate(() => { think('One prompt. Then bed. Seven of these don’t count.'); }));  }
   else { const away = (Date.now() - (S.saved || Date.now())) / 1000; if (away > 60) { if (owned('nightai')) { const x = rates().lps * Math.min(away, 7200) * .5; gain(x); toast(`<b>Welcome back.</b> While you were gone, your AI wrote ${fmt(x)} lines. It did not sleep either.`); } else toast(`<b>Welcome back.</b> You were gone ${Math.round(away / 60)} minutes. Nothing got built. Some people buy an AI for that.`); } }
 }
 function intro(saved) {

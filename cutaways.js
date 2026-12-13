@@ -17,6 +17,15 @@
     '30': {mode: 'call', who: 'PIP', title: 'Second opinion'},
     '36': {mode: 'full', who: 'Dev', title: 'Accept all'},
     '40': {mode: 'full', who: 'Dev', title: '3 AM'},
+    bed: {mode: 'full', who: 'Dev', title: 'Bedtime'},
+    eat: {mode: 'full', who: 'Dev', title: 'Breakfast of shippers'},
+    call: {mode: 'full', who: 'Mom', title: 'Video call'},
+    grass: {mode: 'full', who: 'Dev', title: 'Touching grass'},
+    r03: {mode: 'full', who: 'Mom', title: 'Localhost'},
+    r05: {mode: 'full', who: 'Mr. Finch', title: 'Real money'},
+    r06: {mode: 'full', who: 'Mr. Finch', title: 'Power-saving mode'},
+    r07: {mode: 'full', who: 'Mom', title: 'The memecoin'},
+    r09: {mode: 'full', who: 'PIP', title: 'Another one?'},
     open: {mode: 'full', who: '11:47 PM', title: 'Just one more'},
     rest: {mode: 'full', who: 'Ending', title: 'Goodnight, Dev'},
     never: {mode: 'full', who: 'Ending', title: 'Day 14'},
@@ -50,6 +59,11 @@
     call.querySelector('.x').onclick = () => finish();
     vid.onended = cvid.onended = () => finish();
     vid.onerror = cvid.onerror = () => finish();
+    // some files reach their last frame without firing 'ended'; finish there anyway
+    const nearEnd = v => v.duration && v.currentTime >= v.duration - 0.08;
+    vid.ontimeupdate = cvid.ontimeupdate = e => { if (active && nearEnd(e.target)) setTimeout(() => { if (active && nearEnd(e.target)) finish(); }, 150); };
+    let lastT = -1, stuck = 0;
+    setInterval(() => { if (!active) { stuck = 0; return; } const v = CLIPS[active].mode === 'full' ? vid : cvid; if (v.paused && !nearEnd(v)) return; stuck = v.currentTime === lastT ? stuck + 1 : 0; lastT = v.currentTime; if (stuck >= 4 && (nearEnd(v) || v.currentTime > 0)) finish(); }, 500);
     // while a full-screen scene plays, keys belong to it: Esc, Enter or Space skip, everything else is swallowed
     addEventListener('keydown', e => { if (!active || CLIPS[active].mode !== 'full') return; e.preventDefault(); e.stopPropagation(); if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish(); }, true);
   }
