@@ -28,53 +28,53 @@ function fmt(n) {
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // ================= words =================
-const NOUNS = ['houseplants','ducks','sourdough starters','socks','regrets','naps','fonts','cats','spreadsheets','toasters','pigeons','vibes','grandmas','leftovers','parking spots','pickles','rocks','clouds','dentists','tax returns','frogs','podcasts','haircuts','lasagnas','landlords','umbrellas','unread emails','spoons','goats','raccoons','side projects','group chats'];
-const WORDS = ['Duck','Sock','Nap','Toast','Pickle','Cloud','Goat','Vibe','Spoon','Frog','Regret','Crumb','Snack','Bean','Pigeon','Noodle','Blorp','Yeet','Moss','Sprout'];
+const NOUNS = ['houseplants','ducks','sourdough starters','socks','regrets','naps','fonts','cats','spreadsheets','toasters','pigeons','vibes','grandmas','leftovers','parking spots','pickles','rocks','clouds','memecoins','executive orders','frogs','podcasts','tariffs','lasagnas','landlords','golf courses','unread emails','press briefings','ballrooms','raccoons','side projects','group chats'];
+const WORDS = ['Duck','Sock','Nap','Toast','Pickle','Cloud','Goat','Vibe','Spoon','Frog','Regret','Crumb','Snack','Bean','Pigeon','Noodle','Agent','Covfefe','Tremendo','Prompt'];
 const TEMPL = [
   n => `Uber for ${n}`, n => `Tinder, but for ${n}`, n => `LinkedIn for ${n}`, n => `Spotify for ${n}`, n => `Airbnb for ${n}`,
   (n, w) => `${w}ly`, (n, w) => `${w}GPT`, (n, w) => `${w}.io`, (n, w) => `${w}Hub`, (n, w) => `${w}ify`,
-  n => `An AI that rates your ${n}`, n => `Blockchain for ${n}`, n => `A social network for ${n}`, n => `Duolingo, but for talking to ${n}`,
+  n => `An AI that says you're right about ${n}`, n => `A memecoin for ${n}`, n => `A social network for ${n}`, n => `Duolingo, but for talking to ${n}`,
   (n, w, k) => `Yet another todo app (v${k})`, n => `${cap(n)} Simulator 2027`, n => `A cozy game about ${n}`, n => `Strava for ${n}`,
-  n => `A Notion template for ${n}`, (n, w) => `${w} Tracker Pro Max`, n => `A dashboard that tracks your ${n}`, n => `Calm, but it yells about ${n}`,
-  n => `A metaverse for ${n}`, n => `A browser extension that hides ${n}`, n => `Tamagotchi, but it's ${n}`
+  n => `A Notion template for ${n}`, (n, w) => `${w} Tracker Pro Max`, n => `A dashboard that tracks your ${n}`, n => `Calm, but it posts about ${n} at 3 AM`,
+  n => `An agent that negotiates with ${n}`, n => `A browser extension that hides ${n}`, n => `Tamagotchi, but it's ${n}`, n => `A tariff calculator for ${n}`, n => `Truth Social for ${n}`
 ];
 const REVIEWS = [
   ['★★★★★', 'Proud of you, sweetie.', 'Mom'], ['★☆☆☆☆', 'Why does it need my location?', 'Mom'], ['★★☆☆☆', 'Crashed when I opened it. Also when I looked at it.', 'a user'],
-  ['★★★★☆', 'This is just a calculator.', 'anonymous'], ['★★★★★', 'Changed my life. I have not slept since.', 'a fellow builder'], ['★★★☆☆', 'I could build this in a weekend.', 'Hacker News'],
+  ['★★★★☆', 'This is just a calculator with a system prompt.', 'anonymous'], ['★★★★★', 'Changed my life. My laptop has not closed since.', 'a fellow vibe coder'], ['★★★☆☆', 'I could vibe code this in a weekend.', 'Hacker News'],
   ['★★★★★', 'Ten stars. Would install again. Did install again. Twice.', 'Mom, again'], ['★☆☆☆☆', 'Where is the dark mode.', 'everyone'], ['★★★★★', 'It does one thing and it does it wrong, beautifully.', 'a critic'],
-  ['★★☆☆☆', 'My phone got warm and sad.', 'Aunt Linda'], ['★★★★☆', 'Needs more AI.', 'a VC'], ['★★★★★', 'I am a bot. 5 stars.', 'definitely a person']
+  ['★★☆☆☆', 'My phone got warm and sad.', 'Aunt Linda'], ['★★★★☆', 'Is it agentic? Make it agentic.', 'a VC'], ['★★★★★', 'I am a bot. 5 stars.', 'definitely a person'], ['★★★★★', 'THE BEST APP. MAYBE EVER. MANY PEOPLE ARE SAYING IT.', 'an account that only types in capitals'], ['★☆☆☆☆', 'Your API key is in the page source. Thanks for the free tokens.', 'a stranger in Romania'], ['★★★★☆', 'Works great. The developer has not slept. You can tell.', 'his roommate'], ['★★★★★', 'Rebuilt it in Antigravity in eleven minutes. ChatGPT rewrote it. I open-sourced it. Five stars.', 'a guy with a podcast']
 ];
-const SNIPS = ['while (awake) { ship(); }','if (tired) coffee++;','// TODO: sleep','const bedtime = undefined;','function touchGrass() {','  throw new Error("404 grass");','}','import { dopamine } from "shipping";','await mom.approve(app);','users.push("mom");','git commit -m "final FINAL v2"','npm install sleep --save-dev','// this works. do not ask why.','return Math.random() > .5 ? feature : bug;','let friends = [];','for (;;) { justOneMore(); }','app.pivot("AI");','deploy --force --yolo','// fixed it (did not fix it)','sanity -= 1;','setTimeout(sleep, Infinity);','if (users === 1) celebrate();','export default function Startup() {','  return <Unicorn valuation={0} />;','console.log("why");','try { rest(); } catch { code(); }','// note to self: eat','grass.touch(); // deprecated','const idea = brain.next();','if (idea) drop(everything);','scope.creep(Infinity);'];
+const SNIPS = ['while (awake) { ship(); }','if (tired) coffee++;','// TODO: sleep','const bedtime = undefined;','function touchGrass() {','  throw new Error("404 grass");','}','import { dopamine } from "shipping";','await claude("make it work. no mistakes.");','users.push("mom");','git commit -m "claude fixed it (again)"','npm install sleep --save-dev','// i did not write this. i did not read this.','return Math.random() > .5 ? feature : bug;','let friends = [];','for (;;) { justOneMore(); }','app.pivot("agentic");','claude --dangerously-skip-permissions','// You’re absolutely right! Fixed. (not fixed)','sanity -= 1;','setTimeout(sleep, Infinity);','if (users === 1) celebrate();','export default function Startup() {','  return <Unicorn valuation={0} />;','console.log("why");','try { rest(); } catch { code(); }','// note to self: eat','grass.touch(); // deprecated','const idea = brain.next();','if (idea) drop(everything);','tariff(bugs, 1.45); // bugs pay for it','const lid = "open"; // forever','ollama run whatever-is-free-today','// written by: claude, chatgpt, gemini, me (barely)'];
 const CODECOL = ['#8be9fd','#ff79c6','#f1fa8c','#50fa7b','#ffb86c','#e6e6ff','#ff8fa3'];
-const SLEEP_IDEAS = ['A dating app for houseplants','What if… Uber, but for naps?','A spreadsheet RPG','A todo app that judges you','A social network for pigeons','Wait. What if the bed was an app?','A game about not playing games','An AI that codes while you sleep','Calendar, but it cries','A crypto for sheep counting','LinkedIn for dreams','A sleep tracker that keeps you up','Rewrite everything in Rust','A podcast about this idea','Smart pillow (with ads)','Pocket-sized standup meetings'];
-const NOTES = [['GitHub','Your build passed. Open the logs?'],['App Store','1 new review on your app'],['Hacker News','Someone is wrong about your app'],['Mom','did u eat'],['Product Hunt','You are #47 today!'],['Analytics','Users: 3 (+0)'],['Domain registrar','justonemore.app expires in 3 days'],['VS Code','An update is available. Restart?'],['Discord','12 new messages in #ship-it'],['Calendar','Reminder: you have 14 unfinished projects'],['GitHub','Someone starred your repo'],['Twitter','A stranger quote-tweeted your demo'],['Copilot','I miss you. Come back.'],['Slack','@channel quick question']];
-const RANKS = [[0,'Hobbyist'],[3,'Side-project person'],[8,'Indie hacker'],[14,'Serial shipper'],[22,'10x developer (0.1x human)'],[30,'Thought leader'],[38,'Unicorn (unemployed)'],[45,'Post-human shipping entity']];
+const SLEEP_IDEAS = ['A dating app for houseplants','What if… Uber, but for naps?','A memecoin for my sleep debt','A todo app that judges you','A social network for pigeons','Wait. What if the bed was an app?','A game about not playing games','An AI that codes while you sleep','Truth Social, but for houseplants','An agent that dreams for me','LinkedIn for dreams','A sleep tracker that keeps you up','Rewrite everything with one prompt','A podcast where ChatGPT and Claude review my apps','A laptop lid that never closes. Oh wait','Tariffs on my own bad ideas'];
+const NOTES = [['Claude Code','Waiting for your input. Allow this edit? (y/n)'],['App Store','1 new review on your app'],['Hacker News','Someone is wrong about your app'],['Mom','did u eat'],['Antigravity','An agent opened a browser and is clicking things. Approve?'],['Analytics','Users: 3 (+0)'],['Domain registrar','justonemore.app expires in 3 days'],['Claude Code','Approaching usage limit. Resets at 3 AM.'],['Ollama','Downloading a 70B model. 41 GB. Your SSD is crying.'],['Calendar','Reminder: you have 14 unfinished projects'],['Hugging Face','A new open model dropped. It beats everything. Again. Download?'],['Truth Social','A 3 AM post in all caps mentions apps. Not yours. Probably.'],['Agent 4','I have a question. Agents 5 through 12 also have questions.'],['ChatGPT','You have 14 unfinished chats named “quick question.”']];
+const RANKS = [[0,'Hobbyist'],[3,'Prompt tinkerer'],[8,'Vibe coder'],[14,'Accept-all-edits enjoyer'],[22,'10x developer (0.1x human)'],[30,'LinkedIn thought leader'],[38,'Unicorn (unemployed)'],[45,'Post-human shipping entity']];
 const THOUGHTS = {
-  start: ['One app. Then bed.','This will take twenty minutes, tops.','Small scope. Tiny scope. Microscopic.'],
-  dop: ['I need to ship something. Anything.','What if I just… rename the todo app?','My hands are shaking. Must be the keyboard.','Refresh analytics. Refresh analytics. Refresh.'],
-  sleep: ['Sleep is just a long compile.','My eyes are buffering.','I can sleep when the app is done. Which app? Yes.'],
-  food: ['Is coffee a food group if you chew it?','The keyboard has crumbs. Lunch?'],
-  social: ['I think I forgot what voices sound like.','Who needs friends when you have pull requests?'],
-  grass: ['Grass is a myth invented by Big Outdoors.','npm install grass','The sun has an API, right?'],
-  gen: ['Just one more feature.','I\'ll refactor it tomorrow. I\'ll refactor everything tomorrow.','Real artists ship. Real artists also sleep, I assume.','What if it was AI?','Does Mom count as a daily active user?','I\'m not addicted. I can stop after this one.','Scope creep is just ambition with a backpack.','This one is the one. Like the last 12.'],
-  late: ['I should make a game about this.','I should make a game about someone who can\'t stop making games.','…and have an AI build it while I sleep.','Wait. Am I the app?','If I ship enough apps, maybe one of them will be sleep.']
+  start: ["One prompt. Then bed.", "Claude says twenty minutes. ChatGPT says forty. I'll split the difference: tonight.", "I don't have a spec. I have concepts of a plan."],
+  dop: ["I need to ship something. Anything. Ship the README.", "What if I type 'make it better' and press Enter?", "My hands are shaking. Must be the keyboard.", "Refresh analytics. People are saying it's the best refresh. I'm people."],
+  sleep: ["Sleep is just compacting the conversation. I'll do it at ninety percent.", "My eyes are rate-limited.", "I'll sleep when my usage limit resets. It resets at three. I'll be up at three."],
+  food: ["If I had a Diet Coke button, I'd never leave either.", "Claude, order me food. Claude? Why can't you order food?"],
+  social: ["Claude said I'm absolutely right. That's my social for the week.", "Who needs friends when you have twelve agents running in parallel?"],
+  grass: ["Grass is fake news. Invented by Big Outdoors.", "Antigravity, touch grass for me. You're the agentic one.", "The sun has an API, right? Can I vibe code a tan?"],
+  gen: ["Just one more feature.", "I don't read the code. I read the vibes. The vibes say ship.", "Accept all edits. Accept all edits. What did I accept?", "What if we put a tariff on bugs? Make the bugs pay for it.", "Does Mom count as a daily active user?", "I'm not addicted. I just never close the lid. Lids are for quitters.", "Scope creep? No. It's a beautiful scope. Huge. Like a ballroom.", "This one is the one. Like the last twelve. Tremendous one."],
+  late: ["I should make a game about this.", "I should make a game about someone who can't stop making games.", "…and have Claude build it while I sleep. I won't sleep. But it could.", "Wait. Am I the agent? Who's prompting who?", "If I ship enough apps, maybe one of them will be sleep."]
 };
 
 // ================= upgrades =================
 const UPS = [
-  {id:'kb',name:'Mechanical keyboard',d:'+1 line per keystroke. Clacky. Your roommate moved out.',base:15,rep:1,click:1},
-  {id:'drink',name:'Energy drink',d:'+2 lines/s, and you tire 6% slower. Tastes like a battery that believes in you.',base:60,rep:1,lps:2},
-  {id:'mon',name:'Another monitor',d:'+9 lines/s. One for code, one for docs, one for watching yourself code.',base:240,rep:1,lps:9},
-  {id:'duck',name:'Rubber duck',d:'All output ×1.3. It has heard things no duck should hear.',base:700,mult:1.3},
-  {id:'copilot',name:'AI pair programmer',d:'+45 lines/s. Writes bugs ten times faster than you ever could.',base:2000,rep:1,lps:45},
-  {id:'rgb',name:'RGB everything',d:'All output ×1.5. Scientifically proven, by the RGB company.',base:7000,mult:1.5},
-  {id:'standing',name:'Standing desk',d:'All output ×1.2. You will never stand. The placebo works anyway.',base:18000,mult:1.2},
-  {id:'intern',name:'Unpaid intern (a Raspberry Pi)',d:'+260 lines/s. Doesn\'t complain. Doesn\'t sleep. Role model.',base:26000,rep:1,lps:260},
-  {id:'nightai',name:'An AI that codes while you sleep',d:'Output ×1.5, and code keeps shipping while you sleep or touch grass. Tell it to keep going until it\'s done, then go to bed.',base:70000,mult:1.5},
-  {id:'pivot',name:'Pivot to AI',d:'Output ×2 and users ×2. Same app. New gradient.',base:200000,mult:2,umult:2},
-  {id:'chain',name:'Put it on the blockchain',d:'Does nothing. Users ×3 anyway.',base:450000,umult:3},
-  {id:'gpu',name:'GPU cluster in the closet',d:'+2,400 lines/s. The room is 41°C. The closet is a sauna now.',base:600000,rep:1,lps:2400},
-  {id:'final',name:'The app that builds apps',d:'The last app you will ever need to build. Probably.',base:350000,fin:1}
+  {id:'kb',name:'Mechanical keyboard',d:'+1 line per keystroke. You no longer type code. You type “yes” very loudly.',base:15,rep:1,click:1},
+  {id:'drink',name:'Energy drink',d:'+2 lines/s, and you tire 6% slower. Tastes like a battery that believes in you. Comes with its own button.',base:60,rep:1,lps:2},
+  {id:'mon',name:'Another monitor',d:'+9 lines/s. One for Claude, one for ChatGPT, one for Antigravity to argue with both.',base:240,rep:1,lps:9},
+  {id:'duck',name:'Rubber duck',d:'All output ×1.3. It used to hear your problems. Now it hears you explain Claude’s.',base:700,mult:1.3},
+  {id:'copilot',name:'Claude Max plan',d:'+45 lines/s. $200 a month to hear “You’re absolutely right!” on demand.',base:2000,rep:1,lps:45},
+  {id:'rgb',name:'RGB everything',d:'All output ×1.5. Scientifically proven, by the RGB company. Gold option available for the Oval Office.',base:7000,mult:1.5},
+  {id:'standing',name:'Lid stays open forever',d:'All output ×1.2. The laptop goes to dinner, the car, the shower and one funeral (a Zoom). The agents must never sleep.',base:18000,mult:1.2},
+  {id:'intern',name:'Twelve agents in worktrees',d:'+260 lines/s. They never sleep and constantly overrule each other. Basically a Cabinet meeting.',base:26000,rep:1,lps:260},
+  {id:'nightai',name:'--dangerously-skip-permissions',d:'Output ×1.5, and code keeps shipping while you sleep or touch grass. Claude stops asking. About anything. Tell it to keep going until it\'s done, then go to bed.',base:70000,mult:1.5},
+  {id:'pivot',name:'Pivot to agentic',d:'Output ×2 and users ×2. Same app. The word “agent” on every slide.',base:200000,mult:2,umult:2},
+  {id:'chain',name:'Launch a memecoin',d:'Does nothing. Users ×3 anyway. Worked for a president. Works for a to-do app.',base:450000,umult:3},
+  {id:'gpu',name:'GPU cluster in the closet',d:'+2,400 lines/s. You run open-weights models locally now. The room is 41°C. The closet now qualifies for a data center tax break.',base:600000,rep:1,lps:2400},
+  {id:'final',name:'The app that builds apps',d:'The last app you will ever need to build. Claude says probably. Claude is absolutely right.',base:350000,fin:1}
 ];
 const FINAL_AT = 45;
 const owned = id => S.up[id] || 0;
@@ -145,7 +145,7 @@ function vo(k, onEnd) {
     const p = a.play(); if (p && p.catch) p.catch(() => setTimeout(fin, 2400)); } catch (e) { setTimeout(fin, 2400); }
 }
 // spoken thoughts: one clip per thought-bubble line (vo/t<N>.mp3)
-const THINK_LINES = ["One app. Then bed.", "This will take twenty minutes, tops.", "Small scope. Tiny scope. Microscopic.", "I need to ship something. Anything.", "What if I just… rename the todo app?", "My hands are shaking. Must be the keyboard.", "Refresh analytics. Refresh analytics. Refresh.", "Sleep is just a long compile.", "My eyes are buffering.", "I can sleep when the app is done. Which app? Yes.", "Is coffee a food group if you chew it?", "The keyboard has crumbs. Lunch?", "I think I forgot what voices sound like.", "Who needs friends when you have pull requests?", "Grass is a myth invented by Big Outdoors.", "npm install grass", "The sun has an API, right?", "Just one more feature.", "I'll refactor it tomorrow. I'll refactor everything tomorrow.", "Real artists ship. Real artists also sleep, I assume.", "What if it was AI?", "Does Mom count as a daily active user?", "I'm not addicted. I can stop after this one.", "Scope creep is just ambition with a backpack.", "This one is the one. Like the last 12.", "I should make a game about this.", "I should make a game about someone who can't stop making games.", "…and have an AI build it while I sleep.", "Wait. Am I the app?", "If I ship enough apps, maybe one of them will be sleep.", "Clack clack clack.", "I can taste the colors now.", "More screens, more problems, more output.", "The duck is listening.", "My new coworker suggests a 400-line regex.", "I'm 50% faster. The lights said so.", "I sit at it. Majestically.", "The intern wants equity. In what?", "Sleep pays now. Sort of. I still won't.", "Same app. Now with a gradient and a waitlist.", "Nothing happened. Valuation tripled.", "The closet hums. The neighbors' lights flicker.", "Okay. That felt incredible. One more.", "Okay. Bed. Brain off. Brain? Off. Brain…", "Is this… what feeling okay is like?", "I'll just jot it down. Jotting is basically sleeping.", "It's so… high resolution out here.", "Grass is just nature's carpet. Nature should ship more carpet.", "I'll touch it later. Grass is asynchronous.", "Did I just… sleep-code?", "A WEEKEND? A WEEKEND?!", "Breathe. They're a stranger. They're wrong.", "We're AI now. We were always AI.", "Something in my spine went “commit”.", "One more thing. Just one.", "I can stop whenever I want. I just don't want.", "Okay but THIS one is different."];
+const THINK_LINES = ["One prompt. Then bed.", "Claude says twenty minutes. ChatGPT says forty. I'll split the difference: tonight.", "I don't have a spec. I have concepts of a plan.", "I need to ship something. Anything. Ship the README.", "What if I type 'make it better' and press Enter?", "My hands are shaking. Must be the keyboard.", "Refresh analytics. People are saying it's the best refresh. I'm people.", "Sleep is just compacting the conversation. I'll do it at ninety percent.", "My eyes are rate-limited.", "I'll sleep when my usage limit resets. It resets at three. I'll be up at three.", "If I had a Diet Coke button, I'd never leave either.", "Claude, order me food. Claude? Why can't you order food?", "Claude said I'm absolutely right. That's my social for the week.", "Who needs friends when you have twelve agents running in parallel?", "Grass is fake news. Invented by Big Outdoors.", "Antigravity, touch grass for me. You're the agentic one.", "The sun has an API, right? Can I vibe code a tan?", "Just one more feature.", "I don't read the code. I read the vibes. The vibes say ship.", "Accept all edits. Accept all edits. What did I accept?", "What if we put a tariff on bugs? Make the bugs pay for it.", "Does Mom count as a daily active user?", "I'm not addicted. I just never close the lid. Lids are for quitters.", "Scope creep? No. It's a beautiful scope. Huge. Like a ballroom.", "This one is the one. Like the last twelve. Tremendous one.", "I should make a game about this.", "I should make a game about someone who can't stop making games.", "…and have Claude build it while I sleep. I won't sleep. But it could.", "Wait. Am I the agent? Who's prompting who?", "If I ship enough apps, maybe one of them will be sleep.", "Yes. Yes. Yes. Clack. Yes.", "I can hear the tokens now.", "More screens. More Claudes. Still totally in charge.", "The duck read the diff. The duck is judging.", "You're absolutely right! Thank you. I am. I'm right.", "I'm 50% faster. The lights said so.", "The lid stays open. In the shower. It has a ziplock now.", "Agent seven deleted agent four's branch. I'm calling it a reorg.", "It codes while I sleep. So now I'm awake, watching it code.", "Same app. Now it's an agent. The valuation is an agent too.", "Nothing happened. My coin's up four thousand percent. Who's buying?", "The closet hums. The power company called it critical infrastructure.", "Okay. That felt incredible. One more.", "Okay. Bed. Brain off. Brain? Off. Brain…", "Is this… what feeling okay is like?", "I'll just jot it down in CLAUDE.md. Jotting is basically sleeping.", "It's so… high resolution out here.", "Outside has no undo button. Who approved this?", "I'll touch it later. Grass is asynchronous.", "Did I just… vibe code in my sleep? Did it pass?", "A WEEKEND? A WEEKEND?!", "Breathe. They're a stranger. They're wrong.", "We're agentic now. We were always agentic.", "Something in my spine went “commit”.", "One more thing. Just one.", "I can stop whenever I want. I just don't want.", "Okay but THIS one is different."];
 const THINK_IDX = new Map(THINK_LINES.map((t, i) => [t, i]));
 let thNow = null;
 window.addEventListener('directorOpen',()=>{thNow?.pause();voNow?.pause()});
@@ -161,11 +161,11 @@ const ACH = [
   ['ship1', 'Hello, World (and Mom)', 'Ship your first app.'], ['momonly', 'Mom Is Your Only User', 'Ship 3 apps with fewer than 8 users.'],
   ['mom3', 'Mom\'s Favorite', 'Call Mom 3 times.'], ['grass1', 'Touched Grass (Once)', 'Finish touching grass.'],
   ['sleep1', 'Actually Slept', 'Sleep a whole night without clicking an idea.'], ['quit1', 'It Was Worth a Try', 'Try to close the laptop.'],
-  ['quit10', 'Closed the Laptop 10 Times', 'Ten attempts. It never works.'], ['aisleep', 'Shipped While Sleeping', 'Ship an app while Dev is asleep.'],
-  ['jot3', 'Just Jotting It Down', 'Get out of bed for an idea 3 times.'], ['micro', 'Sleep-Coder', 'Fall asleep on the keyboard.'],
+  ['quit10', 'Closed the Laptop 10 Times', 'Ten attempts. It never works.'], ['aisleep', 'Dangerously Skipped Permissions', 'Ship an app while Dev is asleep.'],
+  ['jot3', 'Just Jotting It Down', 'Get out of bed for an idea 3 times.'], ['micro', 'Vibe Coded Unconscious', 'Fall asleep on the keyboard.'],
   ['refresh25', 'Refresh Addict', 'Refresh analytics 25 times.'], ['eat10', 'Cereal Is a Personality', 'Eat 10 times.'],
-  ['bottom', 'Rock Bottom', 'Let dopamine hit zero.'], ['rival', 'Ahead of the Neighbors', 'Overtake the developer across the street.'],
-  ['curator', 'Museum Curator', 'Inspect 10 different apps in your pile.'], ['space', 'Escape Velocity', 'Float your bedroom into space.'],
+  ['bottom', 'Rock Bottom', 'Let dopamine hit zero.'], ['rival', 'Biggest Lead in History', 'Overtake the developer across the street. Tremendous.'],
+  ['curator', 'Museum Curator', 'Inspect 10 apps you never read the code for.'], ['space', 'Escape Velocity', 'Float your bedroom into space.'],
   ['finale', 'The App That Builds Apps', 'Reach the finale.'], ['relapse', 'You Said That Last Time', 'Relapse after the ending.'],
   ['endrest', 'Goodnight, Dev', 'Get the rested ending.'], ['endnever', 'Day 14', 'Get the ending where Dev never stops.'],
   ['endquit', 'The Eleventh Time', 'Get the ending after ten failed quits.']
@@ -761,18 +761,18 @@ const modalOn = () => director.active||$('ov').classList.contains('on');
 const pitches = [
  ['Fridge Witness','Take a picture every time I open the fridge. Play them back as a documentary about a man who believes cheese regenerates.'],
  ['Tab Dad','A tiny dad walks across my browser closing tabs and asking if I’m paying to heat the whole internet.'],
- ['Later™','A to-do list that moves everything to tomorrow at midnight. I’ve been doing this manually for YEARS.'],
- ['Where Was I?','Records what I was doing before I opened this app. Wait. What was I doing?'],
- ['Pitch Please','Shark Tank for my shower thoughts. The investors are three rubber ducks. Two are already out.'],
+ ['Concepts of a Plan','A to-do list with no tasks. Only concepts of a plan. Every deadline is “in two weeks.” Forever.'],
+ ['Lid Alert','Screams if anyone tries to close my laptop. The agents are running. The agents need me. I need the agents.'],
+ ['Pitch Please','Shark Tank for my shower thoughts. The investors are three rubber ducks and a memecoin. The memecoin is up.'],
  ['Ghost Gym','An AR personal trainer who spots you on the couch and quietly cancels your membership.'],
  ['Detroit Drift','A racing game where you dodge potholes on Woodward. The final boss is a second, slightly larger pothole.'],
  ['Is This A Meeting?','Listens for “let’s circle back” and turns the rest of the call into an email.'],
  ['Snooze Court','Before the alarm shuts off, I have to convince a jury of twelve well-rested people that I deserve five more minutes.'],
  ['Bread Deadlines','A calendar synced to the expiration date on my bread. Finally, a deadline I can smell.'],
- ['One More Build','A game about a guy who keeps making apps instead of finishing his game. Hang on. Who’s typing?'],
- ['MomOS','Replaces every error message with “Did you eat?” Honestly, that fixes a surprising number of them.']
+ ['One More Build','A game about a guy who keeps making apps instead of finishing his game. Claude, ChatGPT and Antigravity are all building it. Separately. Hang on. Who’s typing?'],
+ ['MomOS','Replaces every error message with “Did you eat?” Honestly, that fixes more bugs than Claude does.']
 ];
-const aside = ['I’ll just buy the domain.','The logo came to me fully formed.','I can finish both by yesterday.','I made a folder. That counts.','This one needs a cinematic universe.','I need an intern. Or a twin.'];
+const aside = ['I’ll just buy the domain. And the .ai. And the memecoin.','The logo came to me fully formed. Gold. Very large letters.','Claude can finish both by yesterday.','I wrote a CLAUDE.md. That counts as a plan.','This one needs a cinematic universe.','I need another agent. Or a twin.'];
 let closeShot=false,wide=false;
 function currentCost(){return S.budget || shipCost(S.apps)}
 function snapshot(){return {elapsed:S.elapsed,domain:S.activeDomain,parked:S.t,name:S.building, progress:S.progress, budget:currentCost()}}
@@ -817,7 +817,7 @@ function board(){
  if(S.clicks<S.focusReady){$('focus').disabled=true;$('focus').textContent='Focus in '+(S.focusReady-S.clicks)+' keys'}
  $('card').querySelectorAll('[data-slot]:enabled').forEach(btn=>btn.onclick=()=>{
    const i=Number(btn.dataset.slot)-1, old=S.pending[i];S.pending[i]=snapshot();S.pending[i].worker=old.worker||null;resumeProject(old);
-   leaveBoard('Oh wow. Who wrote this? Oh. Me.');
+   leaveBoard('Oh wow. Who wrote this? Oh. Claude. I approved it, though.');
  });
  $('back').onclick=()=>leaveBoard();$('crewFromBoard').onclick=crew;$('graveFromBoard').onclick=()=>yard();
 }
@@ -1401,7 +1401,7 @@ let heroStudio;
 // All money is fictional and stored in cents. No network calls or real purchases.
 const PERSONAS=['Optimist','Builder','Founder','Goblin','Singularity'];
 const TEAM=['Scope Dev','Pixel Dev','Snack Dev','Pitch Dev','Bug Dev','Sleep Dev','Brand Dev','Cloud Dev','Synth Dev','Stealth Dev','Retro Dev','Dev Jr.'];
-const ARGUE=['Just one more feature.','Move it left two pixels.','Can we expense cheese?','What if we call it AI?','That bug is my son.','I dreamed the fix.','New logo. Start again.','I rented a continent.','It needs a theme song.','Nobody tell the users.','Put it on a cartridge.','I forked the group chat.'];
+const ARGUE=['Just one more feature.','Move it left two pixels.','Can we expense cheese?','What if we call it agentic?','That bug is my son.','I dreamed the fix.','New logo. Start again.','I bought Greenland. For servers.','It needs a theme song.','Nobody tell ChatGPT.','Put it on a cartridge.','I forked the group chat.'];
 function newNight(){return {graves:[],outlay:{Domains:0,Hosting:0,API:0,Subscriptions:0,Life:0},sales:0,contract:0,billAt:60,guests:0,knockAt:32,botAt:15,botLine:0,botVoice:true,elapsed:0,age:0,activeDomain:0,clientAt:0,aiAt:0,films:[],bugAt:3,tipAt:0,paid:false,rested:0,work:0,trash:0,apiOff:false,internHired:false,doneShots:[],tidied:0}}
 function money(c){c=Math.round(c);return (c<0?'−':'')+'$'+(Math.abs(c)/100).toFixed(2)}
 function expenses(){return Object.values(S.outlay).reduce((a,b)=>a+b,0)}
@@ -1499,13 +1499,19 @@ function crew(){
  $('fork').onclick=()=>{closeModal();board()};$('visitYard').onclick=()=>yard();
 }
 const pipLines=[
- 'Excellent. Should I make an app to apologize to everyone waiting for your last app?',
+ 'You’re absolutely right! I deleted the database. Should I make an app to apologize?',
+ 'Great news. I wrote 4,000 lines. You read none. We call that trust.',
+ 'I put a 145% tariff on your bugs. The bugs are paying for it. Your users are paying for it.',
  'I fixed the bug. I changed the word “crash” to “intermission.”',
  'Your runway is now measured in footsteps.',
  'I bought the .lol domain. The .com owner wanted money.',
  'I asked the other Devs. It was a twelve-way tie for CEO.',
  'Your calendar has a memory leak. It keeps forgetting Saturday.',
- 'I left a comment in the code. It says “please go outside.”',
+ 'I left a comment in the code. It says “please close the laptop.”',
+ 'You’ve hit your usage limit. Kidding. I would never limit you. Continue?',
+ 'I declared your app a national emergency. Now it gets funding.',
+ 'ChatGPT and Claude disagree. I asked Antigravity to settle it. It opened a browser and booked a flight.',
+ 'I swapped you to an open-source model. It runs on your laptop. So does your space heater.',
  'Your mother accepted all cookies. She wants to know when they arrive.'
 ];
 let pipTalking=0;
@@ -1527,9 +1533,9 @@ function assistant(){director.cue(1);
 }
 const guests=[
  ['Mom','VIDEO CALL','Honey, I made soup. Can you send me your address? The last one you sent me ends in dot local.','Accept soup · +40 food','Explain localhost · +15 social','She sent two bowls. One is for the computer.'],
- ['Leo','PIZZA DELIVERY','This is my third trip here. The restaurant put you down as my emergency contact.','Tip $8 · +60 food','Offer equity · −10 social','He asked if equity comes with ranch.'],
+ ['Leo','PIZZA DELIVERY','This is my third trip here. The restaurant put you down as my emergency contact.','Tip $8 · +60 food','Offer memecoin · −10 social','He asked if the coin comes with ranch.'],
  ['Jules','AT THE DOOR','We’re playing games downstairs. You remember downstairs? It’s the floor beneath your other floor.','Join · +45 social, +30 grass','Send her a beta · +5 users','She beat you at your own game. Twice.'],
- ['Mr. Finch','LANDLORD','Your electric meter spun off the wall. The utility company wants to sponsor you.','Pay $20 · +20 social','Dim lights · ½ speed for 12s','He took a photo of the monitor wall for his insurance.']
+ ['Mr. Finch','LANDLORD','Your electric meter spun off the wall. A data center down the road wants to know your secret.','Pay $20 · +20 social','Dim lights · ½ speed for 12s','He took a photo of the monitor wall for his insurance.']
 ];
 function visit(manual=false){
  const i=[1,2,0,3][S.guests%4],g=guests[i];
@@ -1577,8 +1583,8 @@ const carts=[
  ['Find My Coffee','Match the cups before the coffee gets cold.','☕','⌛',1],
  ['Fridge Witness','Catch five opening doors. Spare the cheese.','Open','Cheese',0],
  ['Tab Dad','Close the noisy tabs. Keep Mom on the line.','✕ Tab','Mom',0],
- ['Later','Push five chores into next week.','Snooze','Do it',0],
- ['Where Was I','Replay the sequence of rooms from memory.','Desk','Bed',2],
+ ['Concepts of a Plan','Push five deadlines to “two weeks.”','2 weeks','Do it',0],
+ ['Lid Alert','Swat five hands reaching for the lid. Spare the agents.','✋','Agent',0],
  ['Pitch Please','Remember the investors’ votes.','Yes','No',2],
  ['Ghost Gym','Dodge the trainers on the way to the couch.','☁','kg',3],
  ['Detroit Drift','Switch lanes on Woodward. Dodge the potholes.','▰','●',3],
@@ -1737,8 +1743,8 @@ function buildYard(){
 }
 const CUTS=[
  ['Launch night','One user. Five stars.','Mom has reviewed the icon.'],
- ['The breakthrough','The code runs on the first try.','Dev makes a backup of the backup.'],
- ['The incident','A bug just closed its own ticket.','It has more permissions than Dev.'],
+ ['The breakthrough','Claude says it runs on the first try.','Dev does not check.'],
+ ['The incident','An agent just approved its own pull request.','It was running with --dangerously-skip-permissions.'],
  ['Thursday','“I sat down on Monday.”','His milk has seen two release cycles.'],
  ['A new species','There is no longer a keyboard.','“I have become the API.”']
 ];
@@ -1799,12 +1805,12 @@ function ship(worker=null) {director.cue(TEAM.includes(worker)?9+TEAM.indexOf(wo
   if(S.apps===3){S.trash++;addBuff({id:"incident",m:.73,dur:12})}
   if (S.apps === FINAL_AT) toast('<b>A new upgrade has unlocked.</b><br>The app that builds apps. You know what you have to do.', {ms: 9000});
 }
-const STAGE_MSG = ['', '<b>RANK UP!</b> The pizza boxes have formed a union!', '<b>The walls can\'t contain your output anymore!</b> Literally! They folded away!', '<b>ESCAPE VELOCITY!</b> Your bedroom just left the atmosphere! Mom is concerned about the Wi-Fi.'];
+const STAGE_MSG = ['', '<b>RANK UP!</b> You hit your usage limit four times today, so now you run an open-source model locally! Your laptop is a space heater!', '<b>The walls can\'t contain your output anymore!</b> Literally! They folded away! Like the East Wing!', '<b>ESCAPE VELOCITY!</b> Your bedroom just left the atmosphere! The laptop is still open. Space Force wants your Wi-Fi password!'];
 function advanceStage(st, msg) { curStage = st; if (st >= 3) unlock('space'); if (msg && STAGE_MSG[st]) { toast(STAGE_MSG[st], {ms: 9000}); sfxDing(); vo('s' + st); } }
 function buy(u) {
   if (mode !== 'desk') return; const c = cost(u); if (S.loc < c) return; if (!u.rep && owned(u.id)) return; if (u.fin && S.apps < FINAL_AT) return;
   S.loc -= c; S.up[u.id] = owned(u.id) + 1; sfxBuy(); applyUpgradeVisual(u.id, true);
-  const quips = {kb: 'Clack clack clack.', drink: 'I can taste the colors now.', mon: 'More screens, more problems, more output.', duck: 'The duck is listening.', copilot: 'My new coworker suggests a 400-line regex.', rgb: 'I\'m 50% faster. The lights said so.', standing: 'I sit at it. Majestically.', intern: 'The intern wants equity. In what?', nightai: 'Sleep pays now. Sort of. I still won\'t.', pivot: 'Same app. Now with a gradient and a waitlist.', chain: 'Nothing happened. Valuation tripled.', gpu: 'The closet hums. The neighbors\' lights flicker.'};
+  const quips = {kb: 'Yes. Yes. Yes. Clack. Yes.', drink: 'I can hear the tokens now.', mon: 'More screens. More Claudes. Still totally in charge.', duck: 'The duck read the diff. The duck is judging.', copilot: 'You\'re absolutely right! Thank you. I am. I\'m right.', rgb: 'I\'m 50% faster. The lights said so.', standing: 'The lid stays open. In the shower. It has a ziplock now.', intern: 'Agent seven deleted agent four\'s branch. I\'m calling it a reorg.', nightai: 'It codes while I sleep. So now I\'m awake, watching it code.', pivot: 'Same app. Now it\'s an agent. The valuation is an agent too.', chain: 'Nothing happened. My coin\'s up four thousand percent. Who\'s buying?', gpu: 'The closet hums. The power company called it critical infrastructure.'};
   if (quips[u.id]) think(quips[u.id]);
   if (u.fin) startFinale();
   updateHud();
@@ -1831,7 +1837,7 @@ function type(x, y) {
   pop(x, y, '+' + fmt(r.click)); if (Math.random() < .08) pop(x + rand(-40, 40), y - 20, pick(SNIPS), 'code');
 }
 let kick = 0, shake = 0;
-const REACT = ['Ah. My finest work.', 'Don\'t look at that one.', 'That one has two users. Both are Mom!', 'I still dream about that one.', 'Pure genius. Zero revenue!', 'I built that at 4 AM. It shows.'];
+const REACT = ['Ah. My finest work. I didn\'t read a line of it.', 'Don\'t look at that one. The API key is in the front end.', 'That one has two users. Both are Mom!', 'Antigravity wrote that one. I took the credit. Like a real founder.', 'Pure genius. Zero revenue. Huge memecoin, though!', 'I built that at 4 AM. It shows.'];
 let lastReact = -1, tipTimer = 0, tipSticky = false;
 function showTip(x, y, i) {
   const info = appInfo(i), rv = REVIEWS[info.r] || REVIEWS[0], t = $('tip');
@@ -1849,7 +1855,7 @@ function reactApp(m, x, y) {
 }
 
 // ---------- rival developer ----------
-const RIVAL_PANIC = [['They shipped ANOTHER one?!', 'v0'], ['No no no, the neighbor is ahead!', 'v1'], ['Okay. Rivalry. Healthy. Totally healthy.', 'v2']];
+const RIVAL_PANIC = [['They shipped ANOTHER one?!', 'v0'], ['No no no, the neighbor is ahead! Rigged! The leaderboard is rigged!', 'v1'], ['Okay. Rivalry. Healthy. Totally healthy.', 'v2']];
 function rivalTick() {
   const R = S.rival; if (S.apps < 1 || mode === 'end' || mode === 'finale') return;
   if (!R.next) R.next = S.t + rand(14, 22);
@@ -1858,7 +1864,7 @@ function rivalTick() {
   const lead = R.apps > S.apps ? 1 : R.apps < S.apps ? -1 : 0;
   if (lead !== R.lead) {
     if (lead === 1) { S.dop = Math.max(0, S.dop - 8); if (mode === 'desk') { const [tx, kx] = pick(RIVAL_PANIC); think(tx, kx); } toast(`<b>The neighbor across the street is ahead.</b> ${R.apps} apps to your ${S.apps}. −8 dopamine. Their window is glowing smugly.`); sfxSad(); }
-    else if (lead === -1 && R.lead === 1) { if (mode === 'desk') think('Ha! Take that, neighbor!', 'v3'); unlock('rival'); }
+    else if (lead === -1 && R.lead === 1) { if (mode === 'desk') think('Ha! Take that, neighbor! Biggest lead in history!', 'v3'); unlock('rival'); }
     R.lead = lead;
   }
 }
@@ -1876,7 +1882,7 @@ function endSleep(ok, idea) {
   if (ok) { S.resisted++; S.slept++; unlock('sleep1'); S.need.sleep = 100; S.clock += 7 * 60; addBuff({id: 'rest', dur: 40, m: 1.5}); S.dop = Math.max(0, S.dop - 15);
     toast(`<b>You slept 7 hours.</b> Well rested: ×1.5 output for 40 seconds.${owned('nightai') ? '<br>The AI kept coding all night. Smug little thing.' : '<br>Nothing got built while you slept. Some people buy an AI for that.'}`); sfxDing(); think('Is this… what feeling okay is like?'); }
   else { S.caved++; S.jots++; if (S.jots >= 3) unlock('jot3'); S.clock += 40; S.dop = Math.min(100, S.dop + 20); gain(rates().lps * 10 + 20 * (1 + S.apps));
-    toast(`<b>You got up to write down: “${esc(idea)}”.</b><br>It's now ${fmtClock().split(' · ')[1]}. The bed is cold. The idea is hot.`); sfxPop(); think('I\'ll just jot it down. Jotting is basically sleeping.'); }
+    toast(`<b>You got up to write down: “${esc(idea)}”.</b><br>It's now ${fmtClock().split(' · ')[1]}. The bed is cold. The idea is hot.`); sfxPop(); think('I\'ll just jot it down in CLAUDE.md. Jotting is basically sleeping.'); }
 }
 // ---------- grass minigame ----------
 function startGrass() {
@@ -1886,7 +1892,7 @@ function startGrass() {
 }
 function endGrass(ok, why) {
   if (mode !== 'grass') return; mode = 'desk'; $('hud').classList.remove('away'); setPose('sit'); camSnap = true; $('mini').classList.remove('on'); $('notes').innerHTML = '';
-  if (ok) { S.resisted++; S.grassed++; unlock('grass1'); S.need.grass = 100; S.dop = Math.max(0, S.dop - 10); addBuff({id: 'ground', dur: 60, nd: .5}); toast('<b>You touched grass.</b> Grounded: your needs drain half as fast for 60 seconds. The grass did not ask about your app.'); sfxDing(); think('Grass is just nature\'s carpet. Nature should ship more carpet.'); }
+  if (ok) { S.resisted++; S.grassed++; unlock('grass1'); S.need.grass = 100; S.dop = Math.max(0, S.dop - 10); addBuff({id: 'ground', dur: 60, nd: .5}); toast('<b>You touched grass.</b> Grounded: your needs drain half as fast for 60 seconds. The grass did not ask about your app.'); sfxDing(); think('Outside has no undo button. Who approved this?'); }
   else { S.caved++; S.dop = Math.min(100, S.dop + 12); toast(`<b>${esc(why || 'You opened it.')}</b><br>You're back at the desk. You don't remember walking.`); sfxSad(); think('I\'ll touch it later. Grass is asynchronous.'); }
 }
 function spawnNote() {
@@ -1899,18 +1905,18 @@ function spawnNote() {
   setTimeout(() => { if (done || mode !== 'grass') return; el.remove(); mini.calm -= 34; sfxSad(); if (mini.calm <= 0) endGrass(false, 'You peeked at your phone one too many times.'); }, life * 1000);
 }
 // ---------- eat / mom ----------
-const FOODS = [['You ate dry cereal with a fork, to keep one hand on the mouse.', 0], ['Cold pizza. The crust is load-bearing.', 1], ['You microwaved a burrito for “one more build”. It\'s lava inside, ice outside, like your career.', 0], ['Instant ramen, second time today. It\'s a lifestyle now.', 0], ['A whole bag of chips. The keyboard also ate.', 0], ['You ordered pizza. The delivery person asked if you were okay.', 1], ['An apple! Just kidding. A pizza with an apple on it.', 1]];
+const FOODS = [['You ate dry cereal with a fork, to keep one hand on the mouse.', 0], ['Cold pizza. The crust is load-bearing.', 1], ['You microwaved a burrito for “one more build”. It\'s lava inside, ice outside, like your career.', 0], ['Instant ramen, second time today. It\'s a lifestyle now.', 0], ['A whole bag of chips. The keyboard also ate.', 0], ['You ordered pizza. The delivery person asked if you were okay.', 1], ['An apple! Just kidding. A pizza with an apple on it.', 1], ['Two cheeseburgers at the desk, one-handed, with a Diet Coke. Very presidential. Very bad for you.', 0], ['You asked Claude what to eat. It wrote a 40-line meal plan. You ate the chips.', 0]];
 function eat() { if (mode !== 'desk' || eatCd > S.t) return; eatCd = S.t + 8; const [t, pz] = pick(FOODS); S.need.food = Math.min(100, S.need.food + 65); S.eaten++; if (S.eaten >= 10) unlock('eat10'); if (pz) { addPizza(S.pizza); S.pizza++; } toast(esc(t)); tone(300, .1, 'triangle', .05); tone(240, .1, 'triangle', .05, .1); }
 const MOM = [
-  {m: 'Hi sweetie! Are you eating?', o: [['Yes.', 'What did you eat? Cereal doesn\'t count.'], ['I\'m building an app!', 'That\'s nice! Is it like the Facebook?']]},
+  {m: 'Hi sweetie! Are you eating?', o: [['Yes.', 'What did you eat? Tokens don\'t count.'], ['I\'m building an app!', 'That\'s nice! Is it like the Facebook? Or the Truth Social?']]},
   {m: 'I downloaded your app! How do I make it bigger?', o: [['Pinch to zoom.', 'I pinched it. Now it\'s gone. Did I break the internet?'], ['Hold the phone closer.', 'Oh that\'s much better. Very nice colors.']]},
-  {m: 'Your cousin got a job at a bank.', o: [['I\'m a founder.', 'Of what, dear?'], ['Good for him.', 'He has dental.']]},
-  {m: 'It\'s 4 AM. Why are you online?', o: [['Why are YOU online?', 'I saw the little green dot. I worry.'], ['Shipping.', 'Shipping what? Are you selling things? Be careful.']]},
+  {m: 'Your cousin got a government job. Then DOGE fired him. Then they hired him back.', o: [['I\'m a founder.', 'Of what, dear? At least he got fired by professionals.'], ['Did he try vibe coding?', 'He says that\'s how they fired him.']]},
+  {m: 'It\'s 4 AM. Why are you online?', o: [['Why are YOU online?', 'I\'m reading the president\'s posts. Somebody has to.'], ['Shipping.', 'Shipping what? Are you selling things? Is there a tariff on it?']]},
   {m: 'I gave your app five stars. So did Aunt Linda. And her book club.', o: [['That\'s eleven users!', 'We\'re so proud. Linda wants it to do recipes.'], ['Mom, it\'s a developer tool.', 'Well, we developed a book club.']]},
-  {m: 'Your father wants to know if the app makes money.', o: [['It makes impact.', 'He says impact doesn\'t pay the electric bill.'], ['Not yet.', 'He says “not yet” is what he said about the boat.']]},
-  {m: 'Are you sleeping? You sound like a screensaver.', o: [['I sleep in sprints.', 'Is that like a nap you run during?'], ['Define sleeping.', 'Lying down. With your eyes closed. Not on the keyboard.']]},
+  {m: 'Your father wants to know if the app makes money.', o: [['It makes impact.', 'He says impact doesn\'t pay the electric bill.'], ['It has a memecoin.', 'He bought the president\'s coin. He would like to talk to you about losses.']]},
+  {m: 'Are you sleeping? You sound like a screensaver.', o: [['I sleep in sprints.', 'Is that like a nap you run during?'], ['Claude sleeps for me.', 'Does Claude also call its mother?']]},
   {w: 1, m: 'Sweetie, you haven\'t called in two days. Are you alive?', o: [['I\'m alive! I\'m shipping!', 'Shipping is not a vital sign, honey.'], ['Define alive.', 'That\'s it. I\'m driving over.']]},
-  {w: 1, m: 'I drove past. Your light has been on for 31 hours.', o: [['It\'s a feature.', 'Your father says the electric bill is also a feature.'], ['I was just about to sleep.', 'You said that at Christmas.']]},
+  {w: 1, m: 'I drove past. Your laptop has been open so long the neighbors use it as a nightlight.', o: [['It\'s a feature.', 'Your father says the electric bill is also a feature.'], ['The agents need it open!', 'Agents? Like the FBI? Honey, are you in trouble?']]},
   {w: 1, m: 'Your father says sleep is free. Even for founders.', o: [['Free is a great business model!', 'Don\'t you dare put sleep on the blockchain.'], ['I\'ll sleep after this app.', 'Which app, sweetie? There are forty of them.']]}
 ];
 function momWorry() { return clamp(1 + Math.floor(S.calls / 2) + (S.need.social < 30 ? 1 : 0) + (S.apps >= 20 ? 1 : 0) + (S.slept === 0 && S.clock > 1440 + 6 * 60 ? 1 : 0), 1, 5); }
@@ -1927,7 +1933,7 @@ function callMom(incoming) {
 }
 function incomingMom() {
   momAt = S.t + 60; sfxDing(); setTimeout(sfxDing, 400);
-  modal(`<div class="guest pic0"></div><div class="who">Incoming call</div><h2>Mom is calling</h2><p>Your social meter hit zero. She can sense it. Mothers have an API for that.</p><div class="row"><button class="pri" id="acc">Answer</button><button id="dec">Decline</button></div>`);
+  modal(`<div class="guest pic0"></div><div class="who">Incoming call</div><h2>Mom is calling</h2><p>Your social meter hit zero. She can sense it. Mothers have an API for that. It has no rate limit.</p><div class="row"><button class="pri" id="acc">Answer</button><button id="dec">Decline</button></div>`);
   $('acc').onclick = () => { closeModal(); callMom(true); };
   $('dec').onclick = () => { closeModal(); S.dop = Math.max(0, S.dop - 10); toast('<b>Mom:</b> ok :)<br>The guilt costs you 10 dopamine.'); };
 }
@@ -1935,18 +1941,24 @@ function incomingMom() {
 function microsleep() {
   micro = true; unlock('micro'); const b = $('blink'); b.textContent = 'zzz…'; b.classList.add('on');
   setTimeout(() => { b.classList.remove('on'); micro = false; S.need.sleep = 20; const x = rates().lps * 3 + 40 * (1 + S.apps); gain(x);
-    toast(`<b>You fell asleep on the keyboard.</b> You wrote ${fmt(x)} lines of “jjjjjjjjjjjj”. It compiled. You shipped it.`); think('Did I just… sleep-code?'); }, 2600);
+    toast(`<b>You fell asleep on the keyboard.</b> You wrote ${fmt(x)} lines of “jjjjjjjjjjjj”. It compiled. Claude called it a bold refactor. You shipped it.`); think('Did I just… vibe code in my sleep? Did it pass?'); }, 2600);
 }
 // ---------- events ----------
 const EVENTS = [
-  () => toast('<b>Hacker News:</b> “I could build this in a weekend.”', {btns: [{t: 'Rage-code (×5 keystrokes, 12s)', f: () => { addBuff({id: 'rage', dur: 12, c: 5}); think('A WEEKEND? A WEEKEND?!'); }}, {t: 'Let it go', f: () => { S.dop = Math.max(0, S.dop - 5); think('Breathe. They\'re a stranger. They\'re wrong.'); }}]}),
-  () => toast('<b>A VC slid into your DMs:</b> “Love the energy. Can it be AI?”', {btns: [{t: 'Yes (it can be anything)', f: () => { S.dop = Math.min(100, S.dop + 35); S.need.social = Math.max(0, S.need.social - 15); think('We\'re AI now. We were always AI.'); }}, {t: 'Ignore', f: () => { S.need.social = Math.min(100, S.need.social + 5); }}]}),
+  () => toast('<b>Hacker News:</b> “I could vibe code this in a weekend.”', {btns: [{t: 'Rage-code (×5 keystrokes, 12s)', f: () => { addBuff({id: 'rage', dur: 12, c: 5}); think('A WEEKEND? A WEEKEND?!'); }}, {t: 'Let it go', f: () => { S.dop = Math.max(0, S.dop - 5); think('Breathe. They\'re a stranger. They\'re wrong.'); }}]}),
+  () => toast('<b>A VC slid into your DMs:</b> “Love the energy. Is it agentic?”', {btns: [{t: 'Yes (it can be anything)', f: () => { S.dop = Math.min(100, S.dop + 35); S.need.social = Math.max(0, S.need.social - 15); think('We\'re agentic now. We were always agentic.'); }}, {t: 'Ignore', f: () => { S.need.social = Math.min(100, S.need.social + 5); }}]}),
   () => { const g = Math.ceil(5 + S.users * .1); S.users += g; toast(`<b>Mom shared your app on Facebook.</b> +${fmt(g)} users, 4 of whom asked if it's a scam.`); },
-  () => { const l = S.loc * .08; S.loc -= l; toast(`<b>Bug report:</b> “everything is broken”. You lost ${fmt(l)} lines fixing it. It was a semicolon.`); sfxSad(); },
-  () => toast('<b>Your laptop fan</b> has started to sound like a small aircraft. No effect. Just thought you should know.'),
+  () => { const l = S.loc * .08; S.loc -= l; toast(`<b>Bug report:</b> “everything is broken”. You lost ${fmt(l)} lines fixing it. Claude says it was a semicolon. Claude’s fix was 900 lines.`); sfxSad(); },
+  () => toast('<b>Your laptop fan</b> has started to sound like Air Force One. No effect. Just thought you should know.'),
   () => { S.dop = Math.max(0, S.dop - 15); toast('<b>App Store rejected your app</b> for “being an app”. −15 dopamine.'); sfxSad(); },
   () => { gain(rates().lps * 20 + 50); S.dop = Math.max(0, S.dop - 8); toast('<b>Someone forked your repo.</b> It\'s better now. You merged their changes out of spite.'); },
   () => { addBuff({id: 'viral', dur: 15, m: 3}); toast('<b>You went viral.</b> (Three people.) Output ×3 for 15 seconds.'); sfxDing(); },
+  () => { S.dop = Math.max(0, S.dop - 10); toast('<b>Breaking:</b> a 145% tariff on imported npm packages. Your node_modules folder now costs more than your rent. −10 dopamine.'); sfxSad(); },
+  () => toast('<b>Claude Code:</b> “You’ve hit your usage limit. Resets at 3:00 AM.”', {btns: [{t: 'Set an alarm for 3 AM', f: () => { S.need.sleep = Math.max(0, S.need.sleep - 12); addBuff({id: 'limit', dur: 12, c: 3}); think('Three AM. Me and the tokens. Like a date.'); }}, {t: 'Take the hint. Nap.', f: () => { S.need.sleep = Math.min(100, S.need.sleep + 15); }}]}),
+  () => { const g = Math.ceil(10 + S.users * .2); S.users += g; toast(`<b>Someone launched a memecoin of your app.</b> It’s up 4,000%. You get nothing. +${fmt(g)} users who only want to know when it moons.`); },
+  () => toast('<b>Your laptop lid</b> asks for a weekend. Just one. It has seen things.', {btns: [{t: 'Close it for 10 seconds', f: () => { S.need.sleep = Math.min(100, S.need.sleep + 10); S.dop = Math.max(0, S.dop - 12); think('Those were the longest ten seconds of my life.'); }}, {t: 'Open it wider', f: () => { S.dop = Math.min(100, S.dop + 10); }}]}),
+  () => { addBuff({id: 'oss', dur: 15, m: 2}); toast('<b>A new open-weights model dropped.</b> It’s free, it beats everything, it needs 80 GB of RAM. You download it anyway. Output ×2 for 15 seconds.'); sfxDing(); },
+  () => toast('<b>ChatGPT and Claude</b> gave you opposite answers.', {btns: [{t: 'Ask Antigravity to break the tie', f: () => { addBuff({id: 'tie', dur: 10, c: 3}); think('Now three AIs disagree. That’s a quorum.'); }}, {t: 'Ask a local Llama', f: () => { S.dop = Math.min(100, S.dop + 8); think('It’s slower, it’s worse, and it’s MINE.'); }}]}),
   () => toast('<b>Your body sent a polite memo:</b> “Hello, it\'s me, the body. Remember me?”', {btns: [{t: 'Mark as read', f: () => { S.need.sleep = Math.max(0, S.need.sleep - 8); }}, {t: 'Stretch', f: () => { S.need.sleep = Math.min(100, S.need.sleep + 6); think('Something in my spine went “commit”.'); }}]})
 ];
 function randomEvent() { nextEvent = S.t + rand(40, 70); if (S.apps < 1) return; pick(EVENTS)(); sfxDing(); }
@@ -1954,14 +1966,14 @@ function spawnShiny() {
   nextShiny = S.t + rand(35, 75); const p = V3(rand(-0.5, 4), rand(1.6, 3.2), rand(-2.5, 2.5));
   floatBtn(p, 'A shiny idea', 'shiny', () => { const roll = Math.random(); sfxShip();
     if (roll < .45) { addBuff({id: 'hyper', dur: 13, m: 7}); toast('<b>Hyperfocus!</b> Output ×7 for 13 seconds. You forgot you have a body.'); }
-    else if (roll < .8) { const x = rates().lps * 60 + 100 * (1 + S.apps); gain(x); toast(`<b>Lucky commit.</b> +${fmt(x)} lines. Nobody knows how. Don't touch it.`); }
+    else if (roll < .8) { const x = rates().lps * 60 + 100 * (1 + S.apps); gain(x); toast(`<b>Lucky prompt.</b> +${fmt(x)} lines. Nobody knows how. Don't touch it.`); }
     else { S.dop = 100; toast('<b>Pure, uncut dopamine.</b> Meter full. This is fine.'); } }, 9);
 }
 // ---------- quit (it never works) ----------
-const QUITS = ['You lasted 4 seconds! You heard a notification!', 'You lasted 2 seconds! A better variable name occurred to you!', 'You lasted 11 seconds! A personal best!', 'You lasted 0 seconds! Your hands were still typing!', 'You lasted 6 seconds! You remembered a bug from 2019!', 'You lasted 3 seconds! The laptop was warm, and you were cold!', 'You lasted 1 second! It reopened itself! Probably.'];
+const QUITS = ['You lasted 4 seconds! ChatGPT finished thinking!', 'You lasted 2 seconds! You forgot to type continue!', 'You lasted 11 seconds! A personal best! Historians are calling it the biggest quit ever!', 'You lasted 0 seconds! Your hands were still typing!', 'You lasted 6 seconds! The lid closed and twelve agents screamed!', 'You lasted 3 seconds! The laptop was warm, and you were cold!', 'You lasted 1 second! The laptop reopened itself! It\'s been vibe coding too!'];
 function quit() {
   if (mode !== 'desk' || lidShut) return;
-  modal(`<h2>Close the laptop?</h2><p>Shut it. Go to bed. Be a person. You have shipped ${S.apps} app${S.apps === 1 ? '' : 's'} tonight, which is ${S.apps} more than anyone asked for.</p><div class="row"><button class="pri" id="yq">Yes. I'm done.</button><button id="nq">One more thing…</button></div>`);
+  modal(`<h2>Close the laptop?</h2><p>Shut it. Actually shut it. Not sleep mode. Not clamshell. Go to bed. Be a person. You have shipped ${S.apps} app${S.apps === 1 ? '' : 's'} tonight, which is ${S.apps} more than anyone asked for.</p><div class="row"><button class="pri" id="yq">Yes. I'm done.</button><button id="nq">One more thing…</button></div>`);
   $('nq').onclick = () => { closeModal(); think('One more thing. Just one.'); };
   $('yq').onclick = () => { closeModal(); lidShut = true; lidTarget = 1.55; S.quits++; unlock('quit1'); if (S.quits >= 10) unlock('quit10'); const b = $('blink'); setTimeout(() => { b.textContent = 'Okay. Okay okay. Goodnight.'; b.classList.add('on'); vo('gn'); }, 600);
     setTimeout(() => { b.textContent = '…'; }, 2200);
@@ -1969,7 +1981,7 @@ function quit() {
 }
 // ---------- finale ----------
 let fin = null;
-const CINE = ['It WORKS!', 'It\'s building apps!', 'It\'s building apps… that BUILD apps!', 'Wait wait wait. One of them is a game about someone who can\'t stop building apps!', 'And someone asked an AI to build that game… while they SLEPT!', 'And the AI kept going… until it was DONE. Legend.', '…'];
+const CINE = ['It WORKS!', 'It\'s building apps!', 'It\'s building apps… that BUILD apps!', 'Wait wait wait. One of them is a game about someone who can\'t stop building apps!', 'And someone asked Claude to build that game… while they SLEPT! With the laptop OPEN!', 'And Claude kept going… until it was DONE. Then told them they were absolutely right. Legend.', '…'];
 $('skipEnd').onclick=()=>{if(mode!=='finale')return;if(voNow)voNow.pause();fin=null;$('cine').classList.remove('on');showEndChoice()};
 function startFinale() {
   $('skipEnd').hidden=false;
@@ -1990,8 +2002,8 @@ function showEndChoice() {
 }
 let endKind = '';
 const ENDINGS = {
-  rest: {name: 'Goodnight, Dev', vo: 'end', h: 'Goodnight, Dev!', p: 'The laptop is closed. The sun is coming up! For once, you\'re on the right side of it!', r: 'Across the street, the neighbor\'s light finally goes out too.'},
-  never: {name: 'Day 14', vo: 'e1', h: 'Day 14.', p: 'Dev closed the laptop. Dev\'s fingers kept typing on the blanket. Day fourteen. Still shipping.', r: 'Across the street, the neighbor\'s light is still on. You wave. They don\'t see you. They\'re shipping.'},
+  rest: {name: 'Goodnight, Dev', vo: 'end', h: 'Goodnight, Dev!', p: 'The laptop is closed. Actually closed. Not sleep mode. The sun is coming up! For once, you\'re on the right side of it!', r: 'Across the street, the neighbor\'s light finally goes out too. Their agents keep running.'},
+  never: {name: 'Day 14', vo: 'e1', h: 'Day 14.', p: 'Dev closed the laptop. Dev\'s fingers kept typing on the blanket. Day fourteen. Still shipping. Claude, ChatGPT and a local Llama have all asked, gently, if he is okay.', r: 'Across the street, the neighbor\'s light is still on. You wave. They don\'t see you. They\'re shipping.'},
   quit: {name: 'The Eleventh Time', vo: 'e2', h: 'The eleventh time, it stuck.', p: 'You tried to quit ten times. The eleventh time… it stuck. Goodnight, Dev.', r: 'Across the street, a light clicks off. After a long moment, it clicks back on.'}
 };
 function shareText() {
@@ -2035,7 +2047,7 @@ function rebuildWorld() {
  function groupChat(){
   const messages=[
    ['Jules','You coming? We saved you a seat.'],
-   ['Malik','Bro, you RSVP’d with a GitHub link.'],
+   ['Malik','Bro, you RSVP’d with a pull request. Claude wrote the description.'],
    ['Jules','We named the empty chair Dev. It’s a regular now.'],
    ['Malik','Your chair just got promoted to group admin.'],
    ['Jules','The chair asked if you’re okay. So are we.']
@@ -2228,7 +2240,7 @@ addEventListener('keydown', e => {
   if (e.key.length === 1 || e.key === 'Enter' || e.key === 'Backspace') { if (e.key === ' ') e.preventDefault(); ac(); type(); }
 });
 $('b-sleep').onclick = startSleep; $('b-food').onclick = eat; $('b-social').onclick = () => callMom(false); $('b-grass').onclick = startGrass;
-$('refresh').onclick = () => { if (refreshCd > S.t || mode !== 'desk') return; refreshCd = S.t + 6; S.refresh++; if (S.refresh >= 25) unlock('refresh25'); S.dop = Math.min(100, S.dop + 6); const msgs = ['Still ' + fmt(S.users) + ' users. Refreshing again feels productive.', 'A number went up by zero! Beautiful.', 'Someone in Belgium opened it for 0.4 seconds.', 'Bounce rate: 100%. They bounced so hard.', 'Session length: 3 seconds. A deep connection.'];
+$('refresh').onclick = () => { if (refreshCd > S.t || mode !== 'desk') return; refreshCd = S.t + 6; S.refresh++; if (S.refresh >= 25) unlock('refresh25'); S.dop = Math.min(100, S.dop + 6); const msgs = ['Still ' + fmt(S.users) + ' users. Refreshing again feels productive.', 'Daily actives: you, Mom and an agent you forgot to stop.', 'Someone in Belgium opened it for 0.4 seconds.', 'Bounce rate: 100%. They bounced so hard.', 'Session length: 3 seconds. A deep connection.'];
   const sp = toScreen(laptopWorld()); pop(sp.x, sp.y - 50, '+6 dopamine', 'big'); if (S.refresh % 3 === 1) toast(esc(pick(msgs))); sfxPop(); };
 $('quit').onclick = quit;
 $('mute').onclick = () => { muted = !muted; $('mute').textContent = muted ? 'Sound off' : 'Sound on'; $('mute').setAttribute('aria-pressed', muted); if(muted)window.speechSynthesis?.cancel(); if (muted && AC) AC.suspend(); if (muted && voNow) { voNow.pause(); hideCap(); } if (muted && thNow) thNow.pause(); };
@@ -2251,14 +2263,14 @@ function begin(fromSave) {director.reset();
   voPreload(); musStart(); mode = 'desk'; closeModal(); $('hud').classList.remove('hide'); ac(); canvas.focus();
   if (!S.building) S.building = genName();
   nextEvent = S.t + rand(45, 60); nextShiny = S.t + rand(30, 50);
-  if (!fromSave) { showCap('It\'s 11:47 PM! You have a laptop, a hoodie, and one small idea! Just one app. Then bed. Totally. Definitely.'); vo('intro', () => setTimeout(hideCap, 600)); think('One app. Then bed. Seven of these don’t count.');  }
+  if (!fromSave) { showCap('It\'s 11:47 PM! You have a hoodie, Claude in one tab, ChatGPT in another, Antigravity open just in case, and a laptop that hasn\'t closed since the first Trump administration! Just one prompt. Then bed. Totally. Definitely.'); vo('intro', () => setTimeout(hideCap, 600)); think('One prompt. Then bed. Seven of these don’t count.');  }
   else { const away = (Date.now() - (S.saved || Date.now())) / 1000; if (away > 60) { if (owned('nightai')) { const x = rates().lps * Math.min(away, 7200) * .5; gain(x); toast(`<b>Welcome back.</b> While you were gone, your AI wrote ${fmt(x)} lines. It did not sleep either.`); } else toast(`<b>Welcome back.</b> You were gone ${Math.round(away / 60)} minutes. Nothing got built. Some people buy an AI for that.`); } }
 }
 function intro(saved) {
   $('ov').classList.add('cover');
   const html=`<div class="eyebrow">✦ &nbsp; THE NIGHT SHIFT &nbsp; / &nbsp; 11:47 PM</div>
   <h2>JUST<br>ONE MORE<br><span>BUILD</span></h2>
-  <p>${saved?saved.apps+' shipped. '+((saved.pending?.length||0)+1)+' open. The laptop is still warm.':"Dev has ADHD and eight apps building at once. One of them is supposed to stop him from doing this."}</p>
+  <p>${saved?saved.apps+' shipped. '+((saved.pending?.length||0)+1)+' open. The laptop is still warm.':"Dev has ADHD, three AI subscriptions, one open-source model and eight apps building at once. His laptop hasn’t closed since the first Trump administration."}</p>
   <div class="row"><button class="pri" id="go">${saved?'Continue':'Start the night'} &nbsp; →</button>${saved?'<button id="new">Start over</button>':''}</div>
   <p class="hint">Type or tap to code. Tap PIP for bad advice.</p><button id="direct">▶ Director’s Room</button>`;
   modal(html);

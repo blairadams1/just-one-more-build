@@ -1,43 +1,43 @@
 Dev|c0|Ship an app
-Intervention|He closes eight project windows, then opens a fresh one.|I need an app to stop me making apps.
-Work-life balance|He balances a pizza box on his laptop.|Look at that. Both sides are warm.
-Exit interview|He shakes hands with his own reflection in the monitor.|I quit. Great news, I’m available for freelance.
+Intervention|He closes eight project windows, then opens a fresh one.|I asked Claude, ChatGPT and Antigravity for an app that stops me making apps. They shipped three.
+Work-life balance|He balances a pizza box on his open laptop.|Both sides are warm. The lid hasn’t closed since March.
+Exit interview|He shakes hands with his own reflection in the monitor.|I quit. Great news. My agents are available for freelance.
 PIP|c1|Open the assistant
-Code review|The little robot scans the screen and slowly backs away.|Have you considered a career in management?
-Clean slate|It proudly holds up the unplugged power cord.|Good news. Zero errors running.
-Pair programming|It nudges a tiny keyboard toward Dev.|You do the typing. I’ll take the equity.
+Code review|The little robot scans the screen and slowly backs away.|You’re absolutely right. That’s the problem.
+Clean slate|It proudly holds up the unplugged power cord.|Good news. Zero errors. Also zero laptop.
+Pair programming|It nudges a tiny keyboard toward Dev.|You press Enter. I’ll take the equity.
 Roach|c2|Hire the intern
-Stock options|The intern drags a cracker across the keyboard.|I was promised crumbs. These are outstanding.
-Pest control|He points all six legs at a blinking cursor.|There’s your bug. I’m in operations.
-Exit package|He straps a sugar cube to his back.|I’m joining a startup under the fridge.
+Stock options|The intern drags a cracker across the keyboard.|I was promised crumbs. Now they’re a memecoin.
+Pest control|He points all six legs at a blinking cursor.|There’s your bug. Put a tariff on it.
+Exit package|He straps a sugar cube to his back.|I’m joining a startup under the fridge. It’s agentic.
 The Neighbor|c3|Rival ships
-Quiet launch|He cracks the window and whispers into a megaphone.|Just checking. Can you hear my success?
-Stealth mode|He lowers the blinds, then peeks through wearing sunglasses.|We’re pre-revenue. It’s very exclusive.
-Market share|He stretches a tape measure across his windowsill.|My office is two inches more scalable.
+Quiet launch|He cracks the window and whispers into a megaphone.|Biggest launch in history. Many people are saying it.
+Stealth mode|He lowers the blinds, then peeks through wearing sunglasses.|We’re pre-revenue. We have concepts of a revenue.
+Market share|He stretches a tape measure across his windowsill.|My laptop’s been open two days longer. Total domination.
 Malik|c4|Get a group chat
-New admin|He rotates the phone toward an empty folding chair.|We gave your chair admin. It actually shows up.
-Read receipt|He waits for a reply. His smile slowly evaporates.|Three dots for a week. You writing a novel?
-Birthday beta|He blows out one candle on a cupcake.|Thanks for the birthday invite. Why’s it a zip file?
+New admin|He rotates the phone toward an empty folding chair.|We gave your chair admin. It closes its laptop at night.
+Read receipt|He waits for a reply. His smile slowly evaporates.|Three dots for a week. Is ChatGPT writing it?
+Birthday beta|He blows out one candle on a cupcake.|Thanks for the birthday invite. Why’s it a pull request?
 Mom|g0|Mom visits
 User research|She peers over her teacup and raises one eyebrow.|Baby, all twelve downloads were me.
 Cloud storage|She gently holds up a very full laundry bag.|Your cloud is ready. Fold it.
-Family plan|She sets down the tea and leans in.|I gave you life. Cancel my subscription.
+Family plan|She sets down the tea and leans in.|I gave you life. Now close the laptop.
 Leo|g1|Pizza delivery
 Retention|He presents a leaning tower of pizza boxes.|I’m here so often, my phone joins your Wi-Fi.
 Proof of life|He opens a pizza box like a detective revealing evidence.|I drew a salad on the lid. Best I could do.
 Recurring revenue|He checks his watch before Dev can speak.|Same time tomorrow? Sorry. Later today?
 Jules|g2|Jules visits
 Local co-op|She hands a spare controller to an empty cushion.|Your replacement’s quiet. Great at defense.
-Touch grass|She holds a tiny potted lawn up to the camera.|I brought outside. You get ten minutes.
+Touch grass|She holds a tiny potted lawn up to the camera.|I brought outside. It doesn’t need a prompt.
 Final boss|She pauses the game and looks straight into camera.|You beat the dragon. Now answer a text.
 Mr. Finch|g3|Rent visit
-Legal tender|He turns a printed QR code upside down.|I can’t deposit exposure, son. I tried.
-Late fee|He unrolls a bill that falls well below frame.|Your rent has its own payment plan now.
+Legal tender|He turns a printed QR code upside down.|I can’t deposit a memecoin, son. I tried.
+Late fee|He unrolls a bill that falls well below frame.|Your rent has a tariff now. A hundred and forty-five percent.
 Smart home|He holds up a doorknob and sighs.|Why does my bathroom need two-factor authentication?
 Scope Dev|c5|Scope Dev ships
-Tiny fix|He unfolds a blueprint that swallows the desk.|I added one button. It needs a subway.
+Tiny fix|He unfolds a blueprint that swallows the desk.|I added one button. Now it needs a ballroom.
 Minimum viable|He balances a miniature rocket on the laptop.|The calculator works. Now for multiplayer.
-Deadline|He slides a calendar off the desk.|There. I removed the blocker.
+Deadline|He slides a calendar off the desk.|Two weeks. It’s always two weeks.
 Pixel Dev|c5|Pixel Dev ships
 Alignment|He nudges the laptop a hair to the left.|Perfect. Wait. Go back.
 Contrast|He compares two identical black swatches under a lamp.|This one feels more employed.
@@ -49,23 +49,23 @@ Crunch time|He bites a chip and freezes at the loud crack.|Was that the chip or 
 Pitch Dev|c5|Pitch Dev ships
 The ask|He straightens a tiny tie and extends his palm.|I’m raising ten million. Or bus fare.
 Traction|He rolls backward in his desk chair.|As you can see, we’re moving.
-Growth chart|He tilts a declining graph sideways.|Now that’s a quarter.
+Growth chart|He tilts a declining graph sideways.|Now that’s the best quarter in history.
 Bug Dev|c5|Bug Dev ships
-Cannot reproduce|He hides a smoking laptop behind his back.|Works on my machine. This is somebody else’s.
+Cannot reproduce|He hides a smoking laptop behind his back.|Works on my machine. Claude says it works on everyone’s.
 Hotfix|He points a desk fan at the keyboard.|Production is cooling down nicely.
-Regression|He presses a key. A spring pops out.|Great. The old bug’s back from vacation.
+Regression|He presses a key. A spring pops out.|The old bug’s back. Claude says I’m absolutely right.
 Sleep Dev|c5|Sleep Dev ships
 Power nap|His head sinks into a travel pillow.|Wake me when the loading bar has a personality.
 Stand-up|He rises, eyes closed, then sits immediately.|Yesterday I was tired. No blockers.
-Night mode|He pulls a sleep mask over his glasses.|I made the entire office dark.
+Night mode|He pulls a sleep mask over his glasses.|Lights off. Lid open. Agents running.
 Brand Dev|c5|Brand Dev ships
 Rebrand|He carefully peels a sticker off an apple.|We’re fruit agnostic now.
 Domain name|He holds up a receipt with trembling hands.|The vowels were another six thousand.
 Logo reveal|He dramatically unveils a single dot on paper.|It’s a circle with ambition.
 Cloud Dev|c5|Cloud Dev ships
 Elastic billing|He pulls a long receipt out of a tiny box.|Good news. The bill scales automatically.
-Backup|He places a second laptop behind the first.|This one’s got its back.
-Migration|He slides his laptop to the other side of the desk.|We’re on the West Coast now.
+Backup|He places a second laptop behind the first.|This one runs the open-source model. It’s got its back.
+Migration|He slides his laptop to the other side of the desk.|We’re on the West Coast now. Also, Greenland.
 Synth Dev|c5|Synth Dev ships
 New sound|He taps a synth key. A single duck quacks.|That’s the premium notification.
 Remix|He conducts a chorus of rattling desk fans.|The servers are in B flat.
@@ -80,5 +80,5 @@ Dial-up|He holds a telephone receiver against the laptop.|Mom, hang up. I’m de
 Classic UI|He drags a giant beige mouse onto the desk.|It’s wireless. I cut the cord.
 Dev Jr.|c5|Dev Jr. ships
 Succession|He climbs onto a stack of programming books.|I’m senior now.
-First words|He proudly shows off a crayon drawing of a laptop.|My first app is a picture of an app.
+First words|He proudly shows off a crayon drawing of a laptop.|My first app is a prompt. Claude did the rest.
 Family tree|He reveals an even smaller matching hoodie.|I hired an intern. Don’t tell Dad.
